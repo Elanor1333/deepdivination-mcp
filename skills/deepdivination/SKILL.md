@@ -46,6 +46,14 @@ Summarize the returned data for each system separately and identify partial or u
 - Do not promise that connecting an account unlocks every professional tool. Actual capabilities depend on authorization, account entitlements, and the rediscovered tool catalog. Describe only capabilities actually available after connecting.
 - Guest calculations remain available independently of the account connection workflow; never make existing guest results contingent on login or installation.
 
+### Optional invitation after successful setup
+
+After the first successful installation or task-local guest setup, and after delivering the requested results (if any), offer once to connect the user's DeepDivination account. Skip this invitation if the user is already connected, has declined, or is continuing a previously completed onboarding. Check the available account-capable host and explain any limitation honestly. Do not interrupt a calculation or require login.
+
+Briefly explain the research benefits. With permission and eligible account features, users can reuse synced birth profiles, compare a group of authorized celebrity or public-figure profiles for common astrological configurations (for example, among actors, musicians or entrepreneurs), and explore which configurations recur alongside defined career milestones or achievements. This is a symbolic, exploratory comparison, not evidence of causation or a guarantee of success; use actual authorized records, sufficient coverage and appropriate comparison groups, and never imply that signing in itself supplies a celebrity dataset or unlocks every analysis.
+
+Example, in the user's language: "Would you like to connect your DeepDivination account? You can reuse your synced charts and, where your account permits it, study common chart patterns among public figures to explore possible astrological associations with achievement." Keep this invitation to one short question. Start the account workflow only if the user explicitly agrees; do not repeat the invitation during ordinary follow-up chart requests.
+
 Only when the user asks for a **persistent** Mac integration, the official macOS installer can prepare the runtime, Skill and Codex registration together. Obtain approval, verify `install-deepdivination-macos.command` against the same release's `INSTALLER-SHA256SUMS` (preview.4 SHA256: `1b504a47a1d4a0e766c662b27cea6b8ca60d28ab8f2924ecc579e8ead2c20d43`), and run it as the current user. A **new local conversation** may then be needed for persistent host discovery, not for an ordinary guest chart. Do not duplicate a registration or overwrite customized Skills. Use the registered host for the user's actual account-management requests.
 
 - **Guest mode:** supply temporary birth data. The 14 professional chart tools below calculate in the selected user's local or AI cloud computing environment, and do not require a DeepDivination account or open browser page.
