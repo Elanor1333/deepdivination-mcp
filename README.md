@@ -32,7 +32,7 @@ The installer obtains the integrity-pinned runtime and dependency from official 
 
 **After installation, start a new local conversation.** Ask the AI to list DeepDivination's tools. Do not register another server or copy a second Skill. If you only use temporary birth data, no account connection is necessary.
 
-Verified on Apple Silicon Mac with Codex CLI 0.175 and the ChatGPT desktop local engine 0.179. Intel runtime archives verified; Intel hardware and the full ChatGPT desktop plugin UI are not yet independently tested. Ordinary web/mobile and cloud-only chats cannot launch this local program. This is not an official directory listing or a remote MCP URL.
+Verified on Apple Silicon Mac with Codex CLI 0.175 and the ChatGPT desktop local engine 0.179. Intel runtime archives verified; Intel hardware and the full ChatGPT desktop plugin UI are not yet independently tested. A plain chat without a runnable computer cannot launch stdio MCP. If the AI has an authorized cloud execution environment, the Skill instructs it to use the same released MCP for guest calculation when the local route is unavailable. No Mac account credentials are transferred. This is not an official directory listing or a remote MCP URL.
 
 ## Connect or recover your account
 

@@ -32,7 +32,7 @@ shasum -a 256 -c INSTALLER-SHA256SUMS && /bin/sh ./install-deepdivination-macos.
 
 **安装完成后新开一个本机会话**，请 AI 列出 DeepDivination 的工具。不要重复注册另一个同名 MCP 或复制另一份 Skill。仅手填出生资料的排盘无需连接账号。
 
-已在 Apple Silicon Mac 的 Codex CLI 0.175 与 ChatGPT 桌面内置本地引擎 0.179 验证。Intel 运行环境的官方归档已校验，但未在 Intel 真机测试，ChatGPT 桌面插件完整 UI 也尚未独立验收。普通网页聊天、手机或仅云端执行的会话不能直接启动本机程序。本发布不是正式插件商店上架，也不是远程 MCP 地址。
+已在 Apple Silicon Mac 的 Codex CLI 0.175 与 ChatGPT 桌面内置本地引擎 0.179 验证。Intel 运行环境的官方归档已校验，但未在 Intel 真机测试，ChatGPT 桌面插件完整 UI 也尚未独立验收。无法执行程序的纯聊天环境不能运行 stdio MCP；但如果 AI 自己具备获准使用的云电脑，本机不可用时可以在云电脑运行同一 MCP 程序并以游客方式计算，不会转移 Mac 账号凭据。本发布不是正式插件商店上架，也不是远程 MCP 地址。
 
 ## 连接或恢复账号
 
