@@ -37,6 +37,15 @@ Summarize the returned data for each system separately and identify partial or u
 
 ## 2. Optional persistent installation and account features
 
+### Transition from guest mode to account mode
+
+- A question such as "Can I connect my account?" is a capability inquiry, not authorization to install software or initiate account linking. Explain what is possible and ask whether the user wants to connect now.
+- First discover whether the current host already exposes `connect_account`. A previous forced-guest calculation does not establish that the host lacks an account-capable MCP or that persistent installation is necessary.
+- If the user explicitly requests account connection, use the existing registered account-capable MCP when available. Check its actual connection status first; if already connected, continue without generating another authorization link. Otherwise follow the account or recovery flow below.
+- If account-capable registration is missing, check whether the current environment permits persistent installation before proposing it. Explain the specific limitation and obtain approval before installing or registering; do not promise an installation or authorization link in a host that cannot perform it. A guest cloud process is not the user's local account-capable host.
+- Do not promise that connecting an account unlocks every professional tool. Actual capabilities depend on authorization, account entitlements, and the rediscovered tool catalog. Describe only capabilities actually available after connecting.
+- Guest calculations remain available independently of the account connection workflow; never make existing guest results contingent on login or installation.
+
 Only when the user asks for a **persistent** Mac integration, the official macOS installer can prepare the runtime, Skill and Codex registration together. Obtain approval, verify `install-deepdivination-macos.command` against the same release's `INSTALLER-SHA256SUMS` (preview.4 SHA256: `1b504a47a1d4a0e766c662b27cea6b8ca60d28ab8f2924ecc579e8ead2c20d43`), and run it as the current user. A **new local conversation** may then be needed for persistent host discovery, not for an ordinary guest chart. Do not duplicate a registration or overwrite customized Skills. Use the registered host for the user's actual account-management requests.
 
 - **Guest mode:** supply temporary birth data. The 14 professional chart tools below calculate in the selected user's local or AI cloud computing environment, and do not require a DeepDivination account or open browser page.
