@@ -12,6 +12,10 @@ DeepDivination provides professional Chinese, Indian and Western astrology resea
 
 **[Get preview.4](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.4)** · Local calculation, optional account connection, one installation on supported Mac Codex hosts.
 
+## Use the repository link directly
+
+Give your local AI this repository URL, ask it to read [the Skill](skills/deepdivination/SKILL.md), and state your chart request. The Skill tells the AI to use the real registered professional tools where available and carry out the one-step installation only if needed, with your approval.
+
 ## Quick start on Mac
 
 Ask your locally executing Codex AI:

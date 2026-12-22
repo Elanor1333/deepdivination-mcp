@@ -12,6 +12,10 @@ DeepDivination 是中占、印占与西占的术数研究工具。本仓库只�
 
 **[获取 preview.4](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.4)** · 本机计算、可选账号连接、Mac 桌面宿主一次安装。
 
+## 直接使用仓库链接
+
+把本仓库链接和需要计算的命盘资料发给本机 AI，要求它读取 [SKILL.md](skills/deepdivination/SKILL.md) 并直接调用 MCP。Skill 会要求 AI 优先使用实际已注册的专业工具，工具缺失时才经你批准完成一次安装。
+
 ## Mac 快速开始
 
 在本机执行的 Codex 会话中对 AI 说：
