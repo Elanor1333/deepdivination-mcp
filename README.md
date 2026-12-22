@@ -10,29 +10,14 @@
 
 DeepDivination is a research platform for Chinese, Indian and Western astrology. This repository provides the AI Skill and connection guide; the compiled local runtime is distributed separately through GitHub Releases.
 
-**Website WebMCP:** Availability depends on the current official page and on browser/client support.  
 **Local MCP:** [Public preview v0.1.0-preview.3](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.3) is available. Installing the Skill does not install the calculation engine.
 
-## Two ways to connect
+## What the local MCP provides
 
-| | Website WebMCP | Local MCP (stdio) |
-| --- | --- | --- |
-| Runs on | An authorized DeepDivination browser page | A local process on your device |
-| Requirements | Browser and AI client support website tool discovery; authorization on the website | Install the reviewed local runtime; a client with stdio support |
-| Profiles | Website authorization scope | Enter birth data as a guest; connect an account to access authorized cloud profiles |
-| Tools | Tools actually registered on the page | 14–19 professional tools + 1 account connection tool (15–20 total; forced offline mode: 14) |
-| Network | Uses the website | Guest calculations run locally; account authorization, cloud profiles, entitlement checks and profile creation require network access |
-
-## Website WebMCP (when offered)
-
-1. Open the [official website](https://www.deepdivination.com/) in a browser and AI client that support website tool discovery.
-2. Open System Settings → WebMCP.
-3. Complete any required sign-in and personally authorize the profile scope and tools. For a first connection, authorize only the profiles you need.
-4. Keep the authorized page open. Let the AI client discover available tools, then ask your chart or research question.
-
-If the official site does not display WebMCP settings or register website tools, WebMCP is not necessarily available. The ordinary website AI assistant and the account OAuth service are not evidence of WebMCP availability. Do not bypass a restricted testing environment, use another account, or call hidden APIs. A client that can browse the page but cannot discover its registered tools is not connected to WebMCP. The browser catalog has its own tool names, schemas, settings and authorization; the local catalog count does not apply.
-
-When available, use registered tools such as `query_user_profiles` to locate authorized profiles. AI must not read unrelated profiles, expand authorization, silently create profiles or bypass browser permissions.
+- Local chart calculations in a compatible desktop AI client; no account required for the 14 basic chart tools.
+- Optional account access to authorized cloud profiles, profile creation and the four analyses when eligible.
+- 14–19 professional tools plus one account connection tool (15–20 total; forced offline mode: 14).
+- Network access for account authorization, cloud profiles, entitlement checks and profile creation only; guest calculations run locally after installation.
 
 ## Local MCP (stdio)
 
@@ -62,7 +47,7 @@ Open a new Codex conversation and discover the registered MCP tools directly. Do
 
 ### Connect your account on macOS
 
-Once the local MCP is registered, ask your AI: **“Connect my DeepDivination account and give me the authorization link.”** The `connect_account` tool returns a five-minute official homepage link. Open it on the same Mac, sign in or register, review the requested profile scope and optional creation permission, then approve in the website's dialog. No additional MCP verification code needs to be typed; normal website sign-in verification still applies. Keep the MCP process running, return to the AI, and let it check the actual connection status. Do not share your link or callback URL.
+Once the local MCP is registered, ask your AI: **“Connect my DeepDivination account and give me the authorization link.”** If not already connected, the `connect_account` tool returns a five-minute official homepage link. A verified existing connection does not need a new link. Open it on the same Mac, sign in or register, review the requested profile scope and optional creation permission, then approve in the website's dialog. No additional MCP verification code needs to be typed; normal website sign-in verification still applies. Keep the MCP process running, return to the AI, and let it check the actual connection status. Do not share your link or callback URL.
 
 `deepdivination login --link` provides a terminal alternative. Linux uses the existing `deepdivination login` flow; Windows remains guest-only. Set `DD_NATIVE_GUEST=1` only for forced offline use (14 professional tools, no account manager). To connect an account, remove that setting. An existing account connection is not silently replaced.
 
@@ -74,6 +59,6 @@ The [local app connection management page](https://www.deepdivination.com/native
 
 ## AI Skill
 
-See [skills/deepdivination/SKILL.md](skills/deepdivination/SKILL.md) for tool names, parameter examples, entry-point selection and consent boundaries. Follow your client's Skill loading instructions and establish a separate Website WebMCP or local MCP connection. The active host's actual tool schema is authoritative. The Skill itself does not calculate charts.
+See [skills/deepdivination/SKILL.md](skills/deepdivination/SKILL.md) for tool names, parameter examples, local connection and consent boundaries. Follow your client's Skill loading instructions and register the local stdio MCP. The active host's actual tool schema is authoritative. The Skill itself does not calculate charts.
 
 Local calculation does not mean the AI conversation is entirely offline; cloud AI providers may process conversation inputs and tool outputs. Astrological and numerological interpretations are symbolic research and self-observation, not established scientific predictions or a basis for high-stakes decisions.
