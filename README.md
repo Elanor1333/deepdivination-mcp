@@ -7,7 +7,7 @@
 DeepDivination 是中占、印占与西占的术数研究工具。这个仓库提供 AI Skill 说明，帮助 AI 在用户授权的范围内选择正确的排盘、研究和档案工具。
 
 **网站 WebMCP：是否开放须以当前正式页面的实际功能为准。**  
-**本机 MCP：计算引擎尚未公开发行。本仓库的 Skill 不等于安装计算引擎。**
+**本机 MCP：[公开预览版 v0.1.0-preview.1](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.1) 已发布。本仓库的 Skill 不等于安装计算引擎。**
 
 ### 两种接入方式
 
@@ -32,11 +32,28 @@ DeepDivination 是中占、印占与西占的术数研究工具。这个仓库�
 
 ### 本机 MCP
 
-本机版本设计面向支持 stdio 的桌面 AI 客户端，例如 Codex、Claude Code。没有公开运行包时，不提供未经验证的安装命令；请勿将账户 OAuth 地址误填为远程 MCP 计算服务。
+从[本次发行](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.1)下载 `deepdivination-native-mcp-0.1.0-preview.1.tgz` 和 `SHA256SUMS`。需要 Node.js 22.13+（完整 ICU）；在下载目录运行：
+
+```sh
+shasum -a 256 -c SHA256SUMS
+npm install -g --ignore-scripts --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.1.tgz
+deepdivination verify
+command -v deepdivination
+```
+
+Linux 可用 `sha256sum -c SHA256SUMS`。校验码用于检查内容完整性，不是发布者签名。首次安装会从官方 npm 获取独立依赖 `astronomy-engine@2.1.19`，它不在本压缩包内。若已有获准使用的官方原始依赖包，可完全离线安装：
+
+```sh
+npm install -g --offline --ignore-scripts ./astronomy-engine-2.1.19.tgz ./deepdivination-native-mcp-0.1.0-preview.1.tgz
+```
+
+在 Codex、Claude Code 等支持 stdio 的客户端中，将上述绝对路径设为启动命令，参数为 `mcp`。仅使用游客模式时可以设置 `DD_NATIVE_GUEST=1`。如需账号档案，移除此设置、运行 `deepdivination login`，本人在浏览器确认所需权限。
+
+**本版范围：** 须提供 IANA 时区或明确 UTC 偏移；不附带未获再分发许可的恒星/Paran 资料、现代易经释义和奇门格局表。奇门基础排盘可用；涉及奇门条件或已移除恒星数据的分析不执行，不能把缺数据当作没有命中。
 
 安装并启用本机运行包后，游客模式提供 14 个专业工具，覆盖印占、西占、八字、紫微、奇门。连接普通账号后，可依获授权的档案范围、建档权限和网站各项实际业务权益增加 `create_user_profile`、`run_natal_analysis`、`run_single_profile_analysis`、`run_event_analysis` 和 `run_astro_search` 中的获准工具，总计最多 19 个；没有额外权限时仍可能保持 14 个。
 
-账号连接服务见 [本机应用连接与管理](https://www.deepdivination.com/native/)；该页面用于说明和管理 OAuth 连接，不是远程 MCP 地址，也不代表运行包已经公开。具体使用方式以未来审核发行的版本为准。
+账号连接服务见 [本机应用连接与管理](https://www.deepdivination.com/native/)；该页面用于说明和管理 OAuth 连接，不是远程 MCP 地址。
 
 ### AI Skill
 
@@ -46,10 +63,10 @@ DeepDivination 是中占、印占与西占的术数研究工具。这个仓库�
 
 ## English
 
-DeepDivination is a research platform for Chinese, Indian and Western astrology. This repository contains the AI Skill and connection guide, not a calculation runtime.
+DeepDivination is a research platform for Chinese, Indian and Western astrology. The source tree contains the AI Skill and connection guide; the compiled local runtime is distributed separately through GitHub Releases.
 
 **Website WebMCP: use it only if it is provided by the current official page and supported by your browser/client.**  
-**Local MCP: the local calculation package is not publicly released yet.**
+**Local MCP: [v0.1.0-preview.1 is available](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.1).**
 
 ### Website WebMCP (when offered)
 
@@ -63,7 +80,7 @@ If the official site does not display WebMCP settings or register website tools,
 
 The local design uses a process on the user's device, for compatible desktop MCP clients such as Codex or Claude Code. Guest calculations use temporary dates, coordinates and time zones. The fourteen basic chart tools span five systems; connected-account tools may add profile creation and four eligible analyses (up to nineteen tools in total). Cloud profile access, entitlement verification and creation require network access. Local computation does not make a cloud AI conversation offline.
 
-The [local app connection management page](https://www.deepdivination.com/native/) explains or manages account authorization. It is not a remote calculation MCP URL or an installation package. Do not enter this URL as a replacement for a local stdio runtime. Installation instructions will accompany an approved public runtime release.
+The [local app connection management page](https://www.deepdivination.com/native/) explains or manages account authorization. It is not a remote calculation MCP URL or an installation package. Do not enter this URL as a replacement for a local stdio runtime. Download the archive and SHA256SUMS from the [official preview release](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.1). Use the install and verification commands above (Node.js 22.13+ with full ICU). The normal first install fetches the exact external dependency `astronomy-engine@2.1.19` from the official npm registry. For offline installation, supply your own authorized upstream tarball as shown above. Configure your host with the installed executable path and argument `mcp`; set `DD_NATIVE_GUEST=1` to force guest mode. To connect your account, remove that setting and run `deepdivination login`. The preview requires an explicit timezone or UTC offset. Restricted fixed-star/Paran sources, modern I Ching commentary and unverified Qi Men pattern data are omitted. Mechanical Qi Men charts remain available; analyses depending on omitted star data or Qi Men conditions are explicitly unsupported.
 
 ### Skill and tool reference
 
