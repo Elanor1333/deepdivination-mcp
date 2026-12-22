@@ -11,7 +11,7 @@
 DeepDivination is a research platform for Chinese, Indian and Western astrology. This repository provides the AI Skill and connection guide; the compiled local runtime is distributed separately through GitHub Releases.
 
 **Website WebMCP:** Availability depends on the current official page and on browser/client support.  
-**Local MCP:** [Public preview v0.1.0-preview.1](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.1) is available. Installing the Skill does not install the calculation engine.
+**Local MCP:** [Public preview v0.1.0-preview.2](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.2) is available. Installing the Skill does not install the calculation engine.
 
 ## Two ways to connect
 
@@ -36,11 +36,11 @@ When available, use registered tools such as `query_user_profiles` to locate aut
 
 ## Local MCP (stdio)
 
-Download `deepdivination-native-mcp-0.1.0-preview.1.tgz` and `SHA256SUMS` from the [official preview release](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.1). Node.js 22.13+ with full ICU is required. In your download directory, run:
+Download `deepdivination-native-mcp-0.1.0-preview.2.tgz` and `SHA256SUMS` from the [official preview release](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.2). Node.js 22.13+ with full ICU is required. In your download directory, run:
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-npm install -g --ignore-scripts --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.1.tgz
+npm install -g --ignore-scripts --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.2.tgz
 deepdivination verify
 command -v deepdivination
 ```
@@ -48,10 +48,19 @@ command -v deepdivination
 On Linux, use `sha256sum -c SHA256SUMS`. Checksums verify file integrity, not publisher identity. The first installation fetches the exact separate dependency `astronomy-engine@2.1.19` from the official npm registry; it is not bundled in the archive. If you already have an authorized original upstream tarball, you can install fully offline:
 
 ```sh
-npm install -g --offline --ignore-scripts ./astronomy-engine-2.1.19.tgz ./deepdivination-native-mcp-0.1.0-preview.1.tgz
+npm install -g --offline --ignore-scripts ./astronomy-engine-2.1.19.tgz ./deepdivination-native-mcp-0.1.0-preview.2.tgz
 ```
 
-In a stdio-compatible client such as Codex or Claude Code, configure the absolute executable path returned above as the launch command, with `mcp` as its argument. Set `DD_NATIVE_GUEST=1` to force guest mode. To access account profiles, remove that setting, run `deepdivination login`, and personally approve the required permissions in the browser.
+In a stdio-compatible client such as Codex or Claude Code, configure the absolute executable path returned above as the launch command, with `mcp` as its argument. For Codex, run these commands in your normal terminal after installation:
+
+```sh
+codex mcp add deepdivination -- "$(command -v deepdivination)" mcp
+codex mcp get deepdivination
+```
+
+Open a new Codex conversation and discover the registered MCP tools directly. Do not substitute temporary stdio scripts run inside a restricted shell; the shell may not have access to macOS Keychain, even when the underlying authorization is still valid. If the catalog shows only 14 tools unexpectedly, run `deepdivination status` in your normal terminal and check the reported reason before reconnecting.
+
+ Set `DD_NATIVE_GUEST=1` to force guest mode. To access account profiles, remove that setting, run `deepdivination login`, and personally approve the required permissions in the browser.
 
 **Preview scope:** An IANA timezone or explicit UTC offset is required. Restricted fixed-star/Paran sources, modern I Ching commentary and Qi Men pattern data without redistribution clearance are omitted. Mechanical Qi Men charts are available; analyses depending on omitted star data or Qi Men conditions are explicitly unsupported. Missing data must not be treated as zero matches.
 
