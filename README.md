@@ -2,63 +2,65 @@
   <a href="https://www.deepdivination.com/"><img src="https://www.deepdivination.com/favicon.svg" width="64" height="64" alt="DeepDivination"></a>
 </p>
 
-<h1 align="center">DeepDivination MCP &amp; Skill</h1>
+<h1 align="center">DeepDivination Local MCP &amp; Skill</h1>
 
 <p align="center">
   <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="skills/deepdivination/SKILL.md">SKILL.md</a>
 </p>
 
-DeepDivination is a research platform for Chinese, Indian and Western astrology. This repository provides the AI Skill and connection guide; the compiled local runtime is distributed separately through GitHub Releases.
+DeepDivination provides professional Chinese, Indian and Western astrology research tools. This repository is dedicated to its local stdio MCP and AI Skill.
 
-**Local MCP:** [Public preview v0.1.0-preview.3](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.3) is available. Installing the Skill does not install the calculation engine.
+**[Get preview.4](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.4)** · Local calculation, optional account connection, one installation on supported Mac Codex hosts.
 
-## What the local MCP provides
+## Quick start on Mac
 
-- Local chart calculations in a compatible desktop AI client; no account required for the 14 basic chart tools.
-- Optional account access to authorized cloud profiles, profile creation and the four analyses when eligible.
-- 14–19 professional tools plus one account connection tool (15–20 total; forced offline mode: 14).
-- Network access for account authorization, cloud profiles, entitlement checks and profile creation only; guest calculations run locally after installation.
+Ask your locally executing Codex AI:
 
-## Local MCP (stdio)
+> Install DeepDivination local MCP preview.4 from its official GitHub release. Download the macOS installer and its checksum file, verify them, and ask for my approval before running the installer. Install the local engine, Skill and plugin together.
 
-Download `deepdivination-native-mcp-0.1.0-preview.3.tgz` and `SHA256SUMS` from the [official preview release](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.3). Node.js 22.13+ with full ICU is required. In your download directory, run:
+Alternatively, download `install-deepdivination-macos.command` and `INSTALLER-SHA256SUMS` from the [release](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.4), then run this once in their download directory as your normal user:
+
+```sh
+shasum -a 256 -c INSTALLER-SHA256SUMS && /bin/sh ./install-deepdivination-macos.command
+```
+
+The installer obtains the integrity-pinned runtime and dependency from official sources, installs the Skill and registers the local desktop plugin, without requiring separate npm installation or MCP registration. It does not authorize an account. Do not run with sudo. The shell installer is not a signed/notarized macOS package; checksums verify integrity, not publisher identity.
+
+**After installation, start a new local conversation.** Ask the AI to list DeepDivination's tools. Do not register another server or copy a second Skill. If you only use temporary birth data, no account connection is necessary.
+
+Verified on Apple Silicon Mac with Codex CLI 0.175 and the ChatGPT desktop local engine 0.179. Intel runtime archives verified; Intel hardware and the full ChatGPT desktop plugin UI are not yet independently tested. Ordinary web/mobile and cloud-only chats cannot launch this local program. This is not an official directory listing or a remote MCP URL.
+
+## Connect or recover your account
+
+Ask your AI: **“Connect my DeepDivination account and give me the authorization link.”** If the local account is not connected, open the returned short-lived official link on the same Mac. Sign in or register, select authorized profiles and optional creation permission, then confirm on the website.
+
+If a connection stops working, ask the same registered host to check its status. If the old authorization was rejected, explicitly ask it to reconnect. A verified account does not need a new link, and a temporary verification failure does not mean you signed out. Never share your callback URL or credentials. The [connection management page](https://www.deepdivination.com/native/oauth/connections) shows existing grants for the current website account; it is not a link that connects a new local process.
+
+## Available tools
+
+14 professional chart tools cover Indian astrology, Western astrology, Ba Zi, Zi Wei and Qi Men. Account consent, sync and current website entitlements may add `create_user_profile` and up to four analyses: `run_natal_analysis`, `run_single_profile_analysis`, `run_event_analysis`, `run_astro_search`. One independent `connect_account` tool is visible by default (15–20 total); explicit forced offline mode `DD_NATIVE_GUEST=1` exposes only the 14 professional tools.
+
+## Manual standalone installation
+
+For other documented stdio-compatible hosts, download the matching .tgz and `SHA256SUMS` from the release. A supported Node.js version with full ICU and matching timezone data must pass self-verification:
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-npm install -g --ignore-scripts --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.3.tgz
+npm install -g --ignore-scripts --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.4.tgz
 deepdivination verify
-command -v deepdivination
 ```
 
-On Linux, use `sha256sum -c SHA256SUMS`. Checksums verify file integrity, not publisher identity. The first installation fetches the exact separate dependency `astronomy-engine@2.1.19` from the official npm registry; it is not bundled in the archive. If you already have an authorized original upstream tarball, you can install fully offline:
-
-```sh
-npm install -g --offline --ignore-scripts ./astronomy-engine-2.1.19.tgz ./deepdivination-native-mcp-0.1.0-preview.3.tgz
-```
-
-In a stdio-compatible client such as Codex or Claude Code, configure the absolute executable path returned above as the launch command, with `mcp` as its argument. For Codex, run these commands in your normal terminal after installation:
+On Linux, use `sha256sum -c SHA256SUMS`. The first install fetches the exact separate `astronomy-engine@2.1.19` dependency from official npm; it is not bundled. To install offline, supply an authorized original upstream tarball and install both archives with `npm install -g --offline --ignore-scripts`. A separately installed runtime must be registered with the desktop client's absolute executable path and the single argument `mcp`. For Codex, only if not already registered by the installer:
 
 ```sh
 codex mcp add deepdivination -- "$(command -v deepdivination)" mcp
 codex mcp get deepdivination
 ```
 
-Open a new Codex conversation and discover the registered MCP tools directly. Do not substitute temporary stdio scripts run inside a restricted shell; the shell may not have access to macOS Keychain, even when the underlying authorization is still valid. If the professional catalog unexpectedly contracts to 14, run `deepdivination status` in your normal terminal to diagnose account access before reconnecting.
+Linux uses the original `deepdivination login` flow, Windows is guest-only. Do not confuse a temporary, restricted shell with the registered desktop process.
 
-### Connect your account on macOS
+## AI Skill and scope
 
-Once the local MCP is registered, ask your AI: **“Connect my DeepDivination account and give me the authorization link.”** If not already connected, the `connect_account` tool returns a five-minute official homepage link. A verified existing connection does not need a new link. Open it on the same Mac, sign in or register, review the requested profile scope and optional creation permission, then approve in the website's dialog. No additional MCP verification code needs to be typed; normal website sign-in verification still applies. Keep the MCP process running, return to the AI, and let it check the actual connection status. Do not share your link or callback URL.
+[SKILL.md](skills/deepdivination/SKILL.md) contains tools, parameter examples, account recovery and consent rules. The Skill alone does not install or calculate anything. The actual tool catalog and schema are authoritative.
 
-`deepdivination login --link` provides a terminal alternative. Linux uses the existing `deepdivination login` flow; Windows remains guest-only. Set `DD_NATIVE_GUEST=1` only for forced offline use (14 professional tools, no account manager). To connect an account, remove that setting. An existing account connection is not silently replaced.
-
-**Preview scope:** An IANA timezone or explicit UTC offset is required. Restricted fixed-star/Paran sources, modern I Ching commentary and Qi Men pattern data without redistribution clearance are omitted. Mechanical Qi Men charts are available; analyses depending on omitted star data or Qi Men conditions are explicitly unsupported. Missing data must not be treated as zero matches.
-
-The installed guest runtime offers 14 professional chart tools spanning Indian astrology, Western astrology, Ba Zi, Zi Wei and Qi Men. After connecting an ordinary account, access to `create_user_profile`, `run_natal_analysis`, `run_single_profile_analysis`, `run_event_analysis` and `run_astro_search` depends on authorized profiles, creation consent and current website entitlements. There are at most 19 professional tools, or as few as 14 without additional permissions. One additional account management tool, `connect_account`, is discoverable by default (15–20 total).
-
-The [local app connection management page](https://www.deepdivination.com/native/) explains and manages OAuth authorization. It is neither a remote calculation MCP endpoint nor an installation package.
-
-## AI Skill
-
-See [skills/deepdivination/SKILL.md](skills/deepdivination/SKILL.md) for tool names, parameter examples, local connection and consent boundaries. Follow your client's Skill loading instructions and register the local stdio MCP. The active host's actual tool schema is authoritative. The Skill itself does not calculate charts.
-
-Local calculation does not mean the AI conversation is entirely offline; cloud AI providers may process conversation inputs and tool outputs. Astrological and numerological interpretations are symbolic research and self-observation, not established scientific predictions or a basis for high-stakes decisions.
+Guest calculations run locally. Account authorization, cloud profile reads, entitlement checks and creation require network access; cloud AI may process conversation inputs and tool results. Supply an explicit IANA timezone or supported UTC offset. Restricted fixed-star/Paran references, modern I Ching commentary and Qi Men pattern data without redistribution clearance are excluded. Mechanical Qi Men charts remain available; analyses requiring omitted data are unsupported. Missing data is not zero matches. Interpretations are symbolic research and self-observation, not established scientific predictions or a basis for high-stakes decisions.
