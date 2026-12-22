@@ -69,10 +69,42 @@ The public preview uses the executable engine and an exact external dependency, 
 
 | Tool | Use |
 | --- | --- |
-| `get_vedic_profile_datapoints` | Natal D1 and supported divisional charts such as D9/D10; chart placements and details. |
+| `get_vedic_profile_datapoints` | Natal D1 and all named divisional charts listed below through D144; chart placements, details and optional `verbose`. |
 | `get_vedic_profile_transit` | Transits for a natal subject at the requested time. |
 | `query_vedic_dasa` | Dasa periods at a date or the supported reverse period query. |
 | `get_vedic_annual_chart` | Annual Tithi Pravesha chart. |
+
+#### Vedic divisional chart selector
+
+For `get_vedic_profile_datapoints`, set `divisional_chart` to one canonical string code per call. Omit it for D1. The named chart options verified in the runtime are:
+
+| Code | Chart / traditional research theme |
+| --- | --- |
+| `D1` | Rasi, natal chart |
+| `D2` | Traditional Parashara Hora, wealth |
+| `D2-K` | Kashinatha Hora, wealth; internal number 2.1 |
+| `D3` | Drekkana, siblings and courage |
+| `D4` | Chaturthamsa, property and home |
+| `D5` | Panchamsha, prominence and creativity |
+| `D6` | Shashthamsa, adversity and struggle |
+| `D7` | Saptamsa, children and lineage |
+| `D8` | Ashtamsha, upheaval and longevity |
+| `D9` | Navamsa, relationships and dharma |
+| `D10` | Dasamsa, career |
+| `D11` | Rudramsha, gains and honors |
+| `D12` | Dwadasamsa, parents and lineage |
+| `D13` | 13th harmonic |
+| `D16` | Shodasamsa, vehicles and enjoyment |
+| `D20` | Vimsamsa, spiritual practice |
+| `D24` | Chaturvimshamsa, learning |
+| `D27` | Saptavimsamsa, strengths |
+| `D30` | Trimsamsa, adversity |
+| `D40` | Khavedamsa, maternal lineage |
+| `D45` | Akshavedamsa, paternal lineage and character |
+| `D60` | Shashtiamsa, traditional karmic symbolism |
+| `D144` | D12 of D12, ancestral lineage |
+
+Important: `2` and `2.1` resolve to `D2-K`, not traditional D2; use the explicit string `D2` for Parashara Hora. Prefer `D2-K` to avoid noncanonical variant labels. These are named choices, not a claim that every intervening number is a separately named traditional chart. Call once for each requested chart and verify `selected_divisional_chart.chart_code` before describing the returned chart. Use the user-supplied birth time exactly without inventing precision or making claims about health, lifespan or outcomes from these symbolic techniques.
 
 ### Western astrology
 
