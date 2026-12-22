@@ -18,6 +18,40 @@ Give your AI this repository URL, ask it to read [the Skill](skills/deepdivinati
 
 **A permanent installation, global registration, account login and a new chat are not prerequisites for guest calculations.** The AI should handle the temporary runtime and tool calls itself within its permissions. Only ask you to intervene when it genuinely cannot continue.
 
+## What would you like to explore?
+
+Copy the [repository URL](https://github.com/Elanor1333/deepdivination-mcp) into your AI, ask it to follow [SKILL.md](skills/deepdivination/SKILL.md), then try one of these prompts.
+
+### 🎬 What do the stars of pop music have in common?
+
+> Compare the natal charts of Taylor Swift, Beyoncé and Lady Gaga across Ba Zi, Western and Vedic astrology. What career and creative configurations recur, and what makes each chart distinct? Use only authorized profiles or verified birth inputs and flag uncertain birth times.
+
+### ⚔️ Allies and rivals in history
+
+> Compare the charts and relationship chart of Winston Churchill and Franklin D. Roosevelt. Relate their chart patterns to documented moments of cooperation and disagreement, without guessing their private motives.
+
+### 🏆 The anatomy of achievement
+
+> Using my authorized entrepreneur profiles, find recurring planetary placements, houses and aspects across their charts. Compare the frequencies with an appropriate control group and show the sample sizes and data coverage.
+
+### 🎭 A career told through its turning points
+
+> Pick an actor from my authorized archive. Compare their documented debut, breakthrough and award dates with the relevant transits, progressions and dashas. Show the actual chart data and distinguish observations from interpretations.
+
+### 🌍 What if I moved to another city?
+
+> Compare Tokyo, New York and London using my birth chart, astrocartography and relocation charts. Show the nearest planetary lines and explain the different symbolic themes for each location.
+
+### 🔭 A celestial treasure hunt
+
+> Using my authorized chart, search the next two years for Jupiter–Saturn trines. Return the exact dates and the matching configurations. If a search exceeds the tool's supported range, explain how to narrow it.
+
+### 🧬 The same birthday, different charts
+
+> Calculate charts for two fictional women born on 2000-01-01 in Shanghai, one at 08:00 and the other at 20:00. Compare what changes in Ba Zi, Western astrology, Vedic astrology and Zi Wei Dou Shu.
+
+You can begin with temporary birth inputs as a guest. Research across synced profiles, event histories and analysis tools requires account authorization and the relevant account entitlements. The examples are exploratory research questions; they do not promise celebrity data, verified birth times, causal findings or predictions of real-world success.
+
 ## Optional permanent installation on Mac
 
 Ask your locally executing Codex AI:
