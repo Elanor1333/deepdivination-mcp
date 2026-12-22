@@ -8,15 +8,17 @@
   <a href="README.md">English</a> · <strong>简体中文</strong> · <a href="skills/deepdivination/SKILL.md">SKILL.md</a>
 </p>
 
-DeepDivination 是中占、印占与西占的术数研究工具。本仓库只提供在用户设备本地运行的 MCP 和 AI Skill。
+DeepDivination 是中占、印占与西占的术数研究工具。本仓库只提供可在用户电脑或 AI 自己获准使用的云电脑上运行的 stdio MCP 和 AI Skill。
 
 **[获取 preview.4](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.4)** · 本机计算、可选账号连接、Mac 桌面宿主一次安装。
 
 ## 直接使用仓库链接
 
-把本仓库链接和需要计算的命盘资料发给本机 AI，要求它读取 [SKILL.md](skills/deepdivination/SKILL.md) 并直接调用 MCP。Skill 会要求 AI 优先使用实际已注册的专业工具，工具缺失时才经你批准完成一次安装。
+把本仓库链接和需要计算的命盘资料发给 AI，要求它读取 [SKILL.md](skills/deepdivination/SKILL.md) 并直接调用 MCP。对于游客排盘，AI 应在当前对话完成计算：优先调用已经可用的专业工具；工具缺失时，在用户电脑上获准写入的任务目录临时运行经过校验的官方 stdio MCP；本机确实无法执行时，再使用获准的 AI 云电脑。三条路径均实际调用同一个专业 MCP。
 
-## Mac 快速开始
+**游客排盘不以永久安装、全局注册、账号登录或新建对话为前提。** AI 应在权限允许的范围内自行处理临时运行环境和工具调用，确实无法继续时才请用户操作。
+
+## Mac 可选长期安装
 
 在本机执行的 Codex 会话中对 AI 说：
 
@@ -30,7 +32,7 @@ shasum -a 256 -c INSTALLER-SHA256SUMS && /bin/sh ./install-deepdivination-macos.
 
 安装器从官方来源获取并校验固定版本的运行环境和依赖，一次准备专业计算引擎、Skill 和桌面插件注册，不需要自己安装 npm、复制 Skill 或添加 MCP。安装不会自动连接账号。不使用 sudo。这是 shell 安装器，不是经过 Apple 签名和公证的 macOS 安装包；校验码用于检查内容完整性，不是发布者数字签名。
 
-**安装完成后新开一个本机会话**，请 AI 列出 DeepDivination 的工具。不要重复注册另一个同名 MCP 或复制另一份 Skill。仅手填出生资料的排盘无需连接账号。
+长期安装后，后续会话可按需要重新加载宿主工具。如果当前会话无法重新加载，AI 仍应按 Skill 的任务级临时运行方式完成当前游客排盘。不要重复注册另一个同名 MCP 或复制另一份 Skill。仅手填出生资料的排盘无需连接账号。
 
 已在 Apple Silicon Mac 的 Codex CLI 0.175 与 ChatGPT 桌面内置本地引擎 0.179 验证。Intel 运行环境的官方归档已校验，但未在 Intel 真机测试，ChatGPT 桌面插件完整 UI 也尚未独立验收。无法执行程序的纯聊天环境不能运行 stdio MCP；但如果 AI 自己具备获准使用的云电脑，本机不可用时可以在云电脑运行同一 MCP 程序并以游客方式计算，不会转移 Mac 账号凭据。本发布不是正式插件商店上架，也不是远程 MCP 地址。
 
@@ -67,4 +69,4 @@ Linux 仍使用原有 `deepdivination login` 流程；Windows 仅游客模式。
 
 [SKILL.md](skills/deepdivination/SKILL.md) 包含工具名称、参数示例及账号恢复与授权规则。Skill 本身不执行排盘，以宿主实际发现的工具及参数为准。
 
-安装后游客排盘在本机完成；账号授权、云档案、权益确认与建档需联网，云端 AI 可能处理聊天输入与工具结果。须提供 IANA 时区或明确 UTC 偏移。不附带未获再分发许可的恒星/Paran 资料、现代易经释义及奇门格局表；奇门机械排盘仍可用，依赖缺失资料的分析不会执行。结果用于象征性研究和自我观察，不是科学预测或高风险决策依据。
+游客排盘在执行程序的电脑（用户本机或获准使用的 AI 云电脑）完成，不由 DeepDivination 网站代算；账号授权、云档案、权益确认与建档需联网，云端 AI 可能处理聊天输入与工具结果。须提供 IANA 时区或明确 UTC 偏移。不附带未获再分发许可的恒星/Paran 资料、现代易经释义及奇门格局表；奇门机械排盘仍可用，依赖缺失资料的分析不会执行。结果用于象征性研究和自我观察，不是科学预测或高风险决策依据。

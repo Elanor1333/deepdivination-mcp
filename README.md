@@ -14,9 +14,11 @@ DeepDivination provides professional Chinese, Indian and Western astrology resea
 
 ## Use the repository link directly
 
-Give your local AI this repository URL, ask it to read [the Skill](skills/deepdivination/SKILL.md), and state your chart request. The Skill tells the AI to use the real registered professional tools where available and carry out the one-step installation only if needed, with your approval.
+Give your AI this repository URL, ask it to read [the Skill](skills/deepdivination/SKILL.md), and state your chart request. For guest charts, the AI should finish the calculation in the current conversation: use the already available professional tools first; if those are absent, run the verified official stdio MCP in a permitted task-local directory on your computer; if that cannot run, use an authorized executable AI cloud computer instead. Each path calls the same real professional MCP tools.
 
-## Quick start on Mac
+**A permanent installation, global registration, account login and a new chat are not prerequisites for guest calculations.** The AI should handle the temporary runtime and tool calls itself within its permissions. Only ask you to intervene when it genuinely cannot continue.
+
+## Optional permanent installation on Mac
 
 Ask your locally executing Codex AI:
 
@@ -30,7 +32,7 @@ shasum -a 256 -c INSTALLER-SHA256SUMS && /bin/sh ./install-deepdivination-macos.
 
 The installer obtains the integrity-pinned runtime and dependency from official sources, installs the Skill and registers the local desktop plugin, without requiring separate npm installation or MCP registration. It does not authorize an account. Do not run with sudo. The shell installer is not a signed/notarized macOS package; checksums verify integrity, not publisher identity.
 
-**After installation, start a new local conversation.** Ask the AI to list DeepDivination's tools. Do not register another server or copy a second Skill. If you only use temporary birth data, no account connection is necessary.
+For future sessions, reload the host's tools if necessary. If the current conversation cannot reload them, the AI should still finish the current guest calculation using the task-local path in the Skill. Do not register another server or copy a second Skill. Temporary birth data does not require account connection.
 
 Verified on Apple Silicon Mac with Codex CLI 0.175 and the ChatGPT desktop local engine 0.179. Intel runtime archives verified; Intel hardware and the full ChatGPT desktop plugin UI are not yet independently tested. A plain chat without a runnable computer cannot launch stdio MCP. If the AI has an authorized cloud execution environment, the Skill instructs it to use the same released MCP for guest calculation when the local route is unavailable. No Mac account credentials are transferred. This is not an official directory listing or a remote MCP URL.
 
@@ -67,4 +69,4 @@ Linux uses the original `deepdivination login` flow, Windows is guest-only. Do n
 
 [SKILL.md](skills/deepdivination/SKILL.md) contains tools, parameter examples, account recovery and consent rules. The Skill alone does not install or calculate anything. The actual tool catalog and schema are authoritative.
 
-Guest calculations run locally. Account authorization, cloud profile reads, entitlement checks and creation require network access; cloud AI may process conversation inputs and tool results. Supply an explicit IANA timezone or supported UTC offset. Restricted fixed-star/Paran references, modern I Ching commentary and Qi Men pattern data without redistribution clearance are excluded. Mechanical Qi Men charts remain available; analyses requiring omitted data are unsupported. Missing data is not zero matches. Interpretations are symbolic research and self-observation, not established scientific predictions or a basis for high-stakes decisions.
+Guest calculations run in the executing computer (the user’s device or an authorized AI cloud computer), not on DeepDivination’s website. Account authorization, cloud profile reads, entitlement checks and creation require network access; cloud AI may process conversation inputs and tool results. Supply an explicit IANA timezone or supported UTC offset. Restricted fixed-star/Paran references, modern I Ching commentary and Qi Men pattern data without redistribution clearance are excluded. Mechanical Qi Men charts remain available; analyses requiring omitted data are unsupported. Missing data is not zero matches. Interpretations are symbolic research and self-observation, not established scientific predictions or a basis for high-stakes decisions.
