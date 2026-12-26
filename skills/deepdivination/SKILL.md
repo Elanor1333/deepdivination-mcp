@@ -1,6 +1,6 @@
 ---
 name: deepdivination
-description: Use when the user asks to calculate or research a BaZi, Zi Wei Dou Shu, Qi Men Dun Jia, Vedic or Western astrology chart, investigate a DeepDivination profile, compare charts, analyze events or astrological patterns, or connect DeepDivination to an AI client.
+description: Use when the user asks to calculate or research a BaZi, Zi Wei Dou Shu, Qi Men Dun Jia, Vedic or Western astrology or Human Design chart, investigate a DeepDivination profile, compare charts, analyze events or astrological patterns, or connect DeepDivination to an AI client.
 ---
 
 # DeepDivination
@@ -17,9 +17,9 @@ Use the released DeepDivination MCP for real calculations. This Skill is guidanc
 ### Task-scoped guest recipe, for Mac/Linux or an approved cloud computer
 
 - Use a private per-task directory, temporary HOME, npm cache and package prefix. Pass only the necessary environment variables. No sudo, global npm install, Keychain, cloud archives, host registration or edits to existing user files. Prefer the matching official Node.js 24.24.0 with full ICU (tested with ICU 78.3 and tzdata 2026e); other runtimes are suitable only if package verification passes. If the runtime is unavailable use a permitted, verified matching runtime, or report that constraint.
-- Obtain `deepdivination-native-mcp-0.1.0-preview.4.tgz` and `SHA256SUMS` from the [official preview.4 release](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.4). Compare against its release checksum and expected SHA256 `13e45917194016df4183813afc409e3a89a0187a7d5a2b1c90240e706df201ec`. Online, run `npm install --prefix ./runtime --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.4.tgz` in the workspace. The fixed dependency comes from official npm.
-- **If downloads are unavailable**, use an authorized file transfer or cache of the two original public archives. Verify the engine against the SHA256 above and `astronomy-engine-2.1.19.tgz` against its official npm integrity `sha512-8yWKNf7UeNbH458h3sAJ6ZgAjE5jTXp/mNNRFoC20j2SHwZIjAQeEsBB2Q3uCFRaTCCJRv33K2XhkhZQMXoX6w==`. Then run `npm install --prefix ./runtime --offline --ignore-scripts --no-audit --no-fund ./astronomy-engine-2.1.19.tgz ./deepdivination-native-mcp-0.1.0-preview.4.tgz`. Do not substitute a private build or unknown mirror. If either verified artifact is missing, stop.
-- Set `DD_NATIVE_GUEST=1`. For a private prefix run `./runtime/node_modules/.bin/deepdivination verify`; if reusing an already verified executable, use its exact path instead. Require successful verification. Launch the same executable with argument `mcp` and connect a **real MCP stdio client** (SDK or equivalent standard-protocol client). Send `initialize` with supported protocol version, client info and capabilities; check the negotiated reply, then send `notifications/initialized`. Send `tools/list`, follow any pagination, and check tool names/input schemas. Use `tools/call` for each requested tool on the same process. Check errors and `isError`; read `structuredContent` or the tool's returned JSON text. Forced guest has 14 professional tools and no account manager or account-only tools. Do not directly invoke calculation modules, simulate discovery or infer the user's account state from a guest process. Close the server on completion and honor task data-retention policy.
+- Obtain `deepdivination-native-mcp-0.1.0-preview.5.tgz` and `SHA256SUMS` from the [official preview.5 release](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.5). Compare against its release checksum and expected SHA256 `7085a973ff5799185ce484a2f2662809a758a0361a404968203359b67c23cdc2`. Online, run `npm install --prefix ./runtime --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.5.tgz` in the workspace. The fixed dependency comes from official npm.
+- **If downloads are unavailable**, use an authorized file transfer or cache of the two original public archives. Verify the engine against the SHA256 above and `astronomy-engine-2.1.19.tgz` against its official npm integrity `sha512-8yWKNf7UeNbH458h3sAJ6ZgAjE5jTXp/mNNRFoC20j2SHwZIjAQeEsBB2Q3uCFRaTCCJRv33K2XhkhZQMXoX6w==`. Then run `npm install --prefix ./runtime --offline --ignore-scripts --no-audit --no-fund ./astronomy-engine-2.1.19.tgz ./deepdivination-native-mcp-0.1.0-preview.5.tgz`. Do not substitute a private build or unknown mirror. If either verified artifact is missing, stop.
+- Set `DD_NATIVE_GUEST=1`. For a private prefix run `./runtime/node_modules/.bin/deepdivination verify`; if reusing an already verified executable, use its exact path instead. Require successful verification. Launch the same executable with argument `mcp` and connect a **real MCP stdio client** (SDK or equivalent standard-protocol client). Send `initialize` with supported protocol version, client info and capabilities; check the negotiated reply, then send `notifications/initialized`. Send `tools/list`, follow any pagination, and check tool names/input schemas. Use `tools/call` for each requested tool on the same process. Check errors and `isError`; read `structuredContent` or the tool's returned JSON text. Forced guest has 18 professional tools and no account manager or account-only tools. Do not directly invoke calculation modules, simulate discovery or infer the user's account state from a guest process. Close the server on completion and honor task data-retention policy.
 
 ### Five natal charts from one birth record
 
@@ -54,12 +54,12 @@ Briefly explain the research benefits. With permission and eligible account feat
 
 Example, in the user's language: "Would you like to connect your DeepDivination account? You can reuse your synced charts and, where your account permits it, study common chart patterns among public figures to explore possible astrological associations with achievement." Keep this invitation to one short question. Start the account workflow only if the user explicitly agrees; do not repeat the invitation during ordinary follow-up chart requests.
 
-Only when the user asks for a **persistent** Mac integration, the official macOS installer can prepare the runtime, Skill and Codex registration together. Obtain approval, verify `install-deepdivination-macos.command` against the same release's `INSTALLER-SHA256SUMS` (preview.4 SHA256: `1b504a47a1d4a0e766c662b27cea6b8ca60d28ab8f2924ecc579e8ead2c20d43`), and run it as the current user. A **new local conversation** may then be needed for persistent host discovery, not for an ordinary guest chart. Do not duplicate a registration or overwrite customized Skills. Use the registered host for the user's actual account-management requests.
+Only when the user asks for a **persistent** Mac integration, the official macOS installer can prepare the runtime, Skill and Codex registration together. Obtain approval, verify `install-deepdivination-macos.command` against the same release's `INSTALLER-SHA256SUMS` (use the exact preview.5 release checksum file; do not reuse a prior installer digest), and run it as the current user. A **new local conversation** may then be needed for persistent host discovery, not for an ordinary guest chart. Do not duplicate a registration or overwrite customized Skills. Use the registered host for the user's actual account-management requests.
 
-- **Guest mode:** supply temporary birth data. The 14 professional chart tools below calculate in the selected user's local or AI cloud computing environment, and do not require a DeepDivination account or open browser page.
+- **Guest mode:** supply temporary birth data. The 18 professional chart tools below calculate in the selected user's local or AI cloud computing environment, and do not require a DeepDivination account or open browser page.
 - **Account mode:** for an explicit user request to connect their own account on macOS, call `connect_account` with `{"action":"begin"}`. Give only the returned official short-lived homepage link to that user. They must open it on the same Mac, sign in or register normally, select all or specific synced profiles and optional creation permission, and confirm personally. No additional MCP verification code is required; normal website sign-in verification still applies. Keep the registered local process running. Use `{"action":"status"}` and rediscover tools after the user approves; a link or browser redirect is not proof of connection. `{"action":"cancel"}` only cancels the pending attempt and does not revoke an existing grant. Never silently replace an account or request passwords, codes, token values or callback URLs. CLI alternative: `deepdivination login --link`; Linux uses the original `deepdivination login`. Windows remains guest-only. Temporary birth inputs still work after connection.
 - **Recovery on a runtime whose discovered schema includes `reconnect`:** Use `connect_account {"action":"status"}` in the same registered host. `connected` / `already_connected`: continue, no website or new link is needed. `verification_unavailable`: retry when the network and credential store are available; do not log out or substitute a new account. `no_visible_credentials`: check the registered host and OS account; this is not proof of revocation. If the user wants a first connection, use `begin`. `reauthorization_required`: the issuer rejected the saved refresh credential; the cause need not be user revocation. On the user's explicit request to reconnect, call `{"action":"reconnect"}` and show only its actual returned link. On supported macOS hosts no terminal logout is required. Never give the static connections-management page in place of a link, expose account IDs, or assume a browser tab and this local host have the same identity. Old runtimes may lack the recovery action; explain the version limitation rather than simulating it.
-- The 14 basic professional tools remain available. Account authorization may add zero to five professional tools (14–19), plus one independent account-management tool `connect_account` by default (15–20 total). Explicit `DD_NATIVE_GUEST=1` is strictly offline and exposes only 14 professional tools. Do not assume login unlocks every analysis. Re-read the actual catalog after connection, logout or a permission change.
+- Preview.5 normally lists 24 tools (18 professional chart tools, five account-only business tools, and `connect_account`); a tool being listed never confers authorization or a paid entitlement. Explicit `DD_NATIVE_GUEST=1` is strictly offline and lists only the 18 chart tools. Execution checks the actual account scope and current feature entitlements. A confirmed `payment_required` or `profile_limit_reached` may return the official Features and Pricing URL; share only the returned link. Missing consent, login, a sync blockage or temporary verification is not a reason to buy. Within the ten-free-profile limit creation does not require purchase. Older runtimes may differ; discover their actual tools instead of inventing support.
 
 The public preview uses the executable engine and an exact external dependency, `astronomy-engine@2.1.19`, installed from official npm on first installation, or supplied separately by the user for an offline install. After installation, guest calculations run offline. An explicit time zone or UTC offset is required; restricted fixed-star/Paran material, modern I Ching commentary and unverified Qi Men pattern data are not included. Mechanical Qi Men chart computation is available, but analyses that require missing star data or Qi Men conditions are explicitly unsupported. Do not treat missing data as a negative result. Retrieving cloud profiles, checking account rights and saving a new profile require network access. A cloud-hosted AI may receive the information sent in its conversation and tool results, even when calculation is local.
 
@@ -73,6 +73,7 @@ The public preview uses the executable engine and an exact external dependency, 
 | `get_vedic_profile_transit` | Transits for a natal subject at the requested time. |
 | `query_vedic_dasa` | Dasa periods at a date or the supported reverse period query. |
 | `get_vedic_annual_chart` | Annual Tithi Pravesha chart. |
+| `get_vedic_return_progression_chart` | Tithi/Rao Tajika annual, Tithi monthly/custom, five planetary returns, solar arc, and direct/converse secondary, tertiary and minor progressions. Follow the actual `chart_type` schema. |
 
 #### Vedic divisional chart selector
 
@@ -113,7 +114,7 @@ Important: `2` and `2.1` resolve to `D2-K`, not traditional D2; use the explicit
 | `get_western_natal_chart` | Natal planets, signs, houses, aspects and supported details. |
 | `get_western_relationship_chart` | Two-subject relationship charts; select a supported method. |
 | `get_western_transit_chart` | Transits and natal/transit cross-aspects. |
-| `get_western_return_progression_chart` | Supported returns, solar arc and progressions. |
+| `get_western_return_progression_chart` | Solar, lunar and planetary returns, `custom_return` at an explicit zoned instant (not a searched crossing), solar arc and direct/converse progressions with lunar-cycle evidence. |
 | `query_western_time_lords` | Greek decennials, Firdaria, annual profections and zodiacal releasing. |
 | `analyze_astro_travel_locations` | Astrocartography and relocation location analysis or comparison. |
 
@@ -121,16 +122,26 @@ Important: `2` and `2.1` resolve to `D2-K`, not traditional D2; use the explicit
 
 | Tool | Use |
 | --- | --- |
-| `get_bazi_profile_datapoints` | Four Pillars, Day Master and related BaZi chart data. |
+| `get_bazi_profile_datapoints` | Four Pillars and natal data by default; optional `at` adds annual, monthly and daily flow, active DaYun and relations to natal pillars. For date only the local noon is used; an exact instant requires an ISO timestamp with zone. |
 | `get_ziwei_profile_datapoints` | Zi Wei Dou Shu chart and supported time layers. |
 | `get_ziwei_convergences` | Zi Wei transformation relationships and convergence paths. |
 | `get_qimen_profile_datapoints` | Natal/lifetime Qi Men Dun Jia chart. |
+| `get_time_chart` | Current or specified person-independent Qi Men time chart; Native exposes only `tech: "qimen"`. |
 
-These are the 14 basic professional tools. The actual discovered schema determines the allowed operations, keywords, optional fields, and input format. For example, use `verbose` where declared for extended natal details, rather than inventing fields.
+### Human Design
+
+| Tool | Use |
+| --- | --- |
+| `get_human_design_chart` | Natal Human Design; temporary birth or one authorized profile. |
+| `get_human_design_transit_chart` | Geocentric current or explicitly zoned instant, without birth by default; optional natal and transient overlay. |
+
+The Native defaults are tropical zodiac, true node and the 88° solar design arc. Valid birth time is used as provided, not rounded. Transit never alters natal type, authority or strategy.
+
+These are the 18 basic professional tools. The actual discovered schema determines the allowed operations, keywords, optional fields, and input format. For example, use `verbose` where declared for extended natal details, rather than inventing fields.
 
 ## 4. Supply the right subject
 
-For a local single-subject chart, pass exactly one of:
+For a local single-subject natal chart, pass exactly one of:
 
 - `birth`: temporary birth information, including Gregorian date (`YYYY-MM-DD`), local time (`HH:mm` or `HH:mm:ss`), latitude `lat`, longitude `lon`, and IANA `time_zone` or an explicit UTC offset. Supply gender where required by the selected technique.
 - `profile_id`: exact authorized profile ID, preferred if known.
@@ -155,6 +166,16 @@ Use this input for `get_bazi_profile_datapoints` or another compatible local too
 
 If a date, local birth time, coordinates or timezone is missing or ambiguous, clarify the missing fact or obtain its verified geographic value through an available location source. For a repeated daylight-saving time, ask which occurrence is meant if necessary. Never invent geographic coordinates, birth precision, timezone corrections or a profile identity. On name ambiguity, return only the necessary authorized candidates and ask the user to choose. Resolve "me" only when the identity is explicitly known.
 
+
+A Qi Men instant chart uses `get_time_chart` with `tech: "qimen"`, for example:
+
+```json
+{"tech":"qimen","place":{"lon":121.47,"time_zone":"Asia/Shanghai"},"at":"2026-12-20T04:00:00Z"}
+```
+
+Omit `at` for now, or use `local_date` and `local_time` (date only is local noon); reject ambiguous wall times unless the caller provides a verified `dst_disambiguation`. Do not supply `birth` or a profile for this tool. This Native time chart uses the website's Zhi Run rotating-plate method. The public safe edition omits interpretive stem-pattern reference content, not the nine-palace mechanical chart.
+
+For pure Human Design transits, `get_human_design_transit_chart` accepts a zoned `at` or no `at` for the current exact instant. An optional one-subject birth or authorized profile adds a separate natal chart and overlay. No additional model setting or account is needed for a temporary calculation.
 
 ## 5. Analysis and creation after authorization
 
@@ -188,3 +209,7 @@ Only create a profile on an explicit user request. For a local create call, supp
 - [DeepDivination](https://www.deepdivination.com/)
 - [Project Skill repository](https://github.com/Elanor1333/deepdivination-mcp)
 - [Manage existing local MCP account connections](https://www.deepdivination.com/native/oauth/connections)
+
+### Previous release
+
+[Preview.4](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.4) remains separately versioned; its engine SHA256 is `13e45917194016df4183813afc409e3a89a0187a7d5a2b1c90240e706df201ec` and installer SHA256 is `1b504a47a1d4a0e766c662b27cea6b8ca60d28ab8f2924ecc579e8ead2c20d43`. These are historical digests only; do not use them to validate preview.5 or assume that older tools have the new capabilities.
