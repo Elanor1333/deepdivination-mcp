@@ -10,7 +10,9 @@
 
 DeepDivination 是中占、印占与西占的术数研究工具。本仓库只提供可在用户电脑或 AI 自己获准使用的云电脑上运行的 stdio MCP 和 AI Skill。
 
-**[获取 preview.4](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.4)** · 本机计算、可选账号连接、Mac 桌面宿主一次安装。
+**[获取 preview.5](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.5)** · 本机计算、可选账号连接、Mac 桌面宿主一次安装。
+
+历史发行：[preview.4](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.4)。原下载文件和校验值保持不变。
 
 ## 直接使用仓库链接
 
@@ -56,9 +58,9 @@ DeepDivination 是中占、印占与西占的术数研究工具。本仓库只�
 
 在本机执行的 Codex 会话中对 AI 说：
 
-> 帮我从 DeepDivination 官方 GitHub 发行页安装 preview.4 本机 MCP。下载 macOS 安装器和校验文件，确认校验通过后向我请求批准，一次安装计算引擎、Skill 和插件注册。
+> 帮我从 DeepDivination 官方 GitHub 发行页安装 preview.5 本机 MCP。下载 macOS 安装器和校验文件，确认校验通过后向我请求批准，一次安装计算引擎、Skill 和插件注册。
 
-也可以从[发行页](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.4)下载 `install-deepdivination-macos.command` 和 `INSTALLER-SHA256SUMS`，在存放这两个文件的目录以普通用户运行一次：
+也可以从[发行页](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.5)下载 `install-deepdivination-macos.command` 和 `INSTALLER-SHA256SUMS`，在存放这两个文件的目录以普通用户运行一次：
 
 ```sh
 shasum -a 256 -c INSTALLER-SHA256SUMS && /bin/sh ./install-deepdivination-macos.command
@@ -78,7 +80,15 @@ shasum -a 256 -c INSTALLER-SHA256SUMS && /bin/sh ./install-deepdivination-macos.
 
 ## 可以使用的工具
 
-14 个专业排盘工具覆盖印占、西占、八字、紫微、奇门。获得云端档案授权且网站权益允许时，另有建档 `create_user_profile` 和四大分析：`run_natal_analysis`、`run_single_profile_analysis`、`run_event_analysis`、`run_astro_search`。默认另有独立的账号连接工具 `connect_account`，合计 15–20 个；显式设置 `DD_NATIVE_GUEST=1` 的强制离线模式只有 14 个专业工具。
+Preview.5 离线可计算 **18 个专业工具**，覆盖印占、西占、八字、紫微、奇门和人类图。普通模式固定发现 **24 个工具**（18 个排盘、5 个账号业务、1 个 `connect_account`），未连接也可看到目录，但不代表已授权。建档和四大分析 `run_natal_analysis`、`run_single_profile_analysis`、`run_event_analysis`、`run_astro_search` 在调用时检查真实范围及权益。显式 `DD_NATIVE_GUEST=1` 的完全离线模式只提供 18 个计算工具。仅确认 `payment_required` 或 `profile_limit_reached` 才可能返回对应网站功能与定价入口；授权、连接或核验故障不代表需要购买。
+
+新增及扩展：
+
+- `get_human_design_chart`：本命人类图，支持临时出生资料或已授权档案；`get_human_design_transit_chart`：无档案也能查当前或明确时刻的过境天象，可选择本命叠加，不改变本命类型/权威。
+- `get_vedic_return_progression_chart`：Tithi / Rao Tajika 年盘、月返、自定义 Tithi、五行星返照、太阳弧及次限/三限/微限正逆推，原本命、行运、年盘、大运工具保留。
+- `get_western_return_progression_chart`：原返照及推进工具支持新增 `custom_return` 明确时刻返照与推进月相周期证据。
+- `get_bazi_profile_datapoints`：可选 `at` 输出流年、流月、流日与当值大运；不传仍是本命。
+- `get_time_chart`：Native 只开放 `tech: "qimen"`；指定经度和明确时区、时刻或当前时刻，无需出生资料。
 
 ## 独立手动安装
 
@@ -86,7 +96,7 @@ shasum -a 256 -c INSTALLER-SHA256SUMS && /bin/sh ./install-deepdivination-macos.
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-npm install -g --ignore-scripts --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.4.tgz
+npm install -g --ignore-scripts --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.5.tgz
 deepdivination verify
 ```
 

@@ -10,7 +10,9 @@
 
 DeepDivination provides professional Chinese, Indian and Western astrology research tools. This repository is dedicated to its local stdio MCP and AI Skill.
 
-**[Get preview.4](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.4)** · Local calculation, optional account connection, one installation on supported Mac Codex hosts.
+**[Get preview.5](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.5)** · Local calculation, optional account connection, one installation on supported Mac Codex hosts.
+
+Previous release: [preview.4](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.4). Its downloads and checksums remain unchanged.
 
 ## Use the repository link directly
 
@@ -56,9 +58,9 @@ You can begin with temporary birth inputs as a guest. Research across synced pro
 
 Ask your locally executing Codex AI:
 
-> Install DeepDivination local MCP preview.4 from its official GitHub release. Download the macOS installer and its checksum file, verify them, and ask for my approval before running the installer. Install the local engine, Skill and plugin together.
+> Install DeepDivination local MCP preview.5 from its official GitHub release. Download the macOS installer and its checksum file, verify them, and ask for my approval before running the installer. Install the local engine, Skill and plugin together.
 
-Alternatively, download `install-deepdivination-macos.command` and `INSTALLER-SHA256SUMS` from the [release](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.4), then run this once in their download directory as your normal user:
+Alternatively, download `install-deepdivination-macos.command` and `INSTALLER-SHA256SUMS` from the [release](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.5), then run this once in their download directory as your normal user:
 
 ```sh
 shasum -a 256 -c INSTALLER-SHA256SUMS && /bin/sh ./install-deepdivination-macos.command
@@ -78,7 +80,15 @@ If a connection stops working, ask the same registered host to check its status.
 
 ## Available tools
 
-14 professional chart tools cover Indian astrology, Western astrology, Ba Zi, Zi Wei and Qi Men. Account consent, sync and current website entitlements may add `create_user_profile` and up to four analyses: `run_natal_analysis`, `run_single_profile_analysis`, `run_event_analysis`, `run_astro_search`. One independent `connect_account` tool is visible by default (15–20 total); explicit forced offline mode `DD_NATIVE_GUEST=1` exposes only the 14 professional tools.
+Preview.5 provides **18 offline professional chart tools** across Indian astrology, Western astrology, Ba Zi, Zi Wei, Qi Men and Human Design. Normal discovery is stable at **24 tools** (18 chart tools + five account-only business tools + `connect_account`), including before authorization. This does not confer account access: creation and the four analyses (`run_natal_analysis`, `run_single_profile_analysis`, `run_event_analysis`, `run_astro_search`) each check live scope and entitlements. Forced offline `DD_NATIVE_GUEST=1` exposes only the 18 chart tools. A verified `payment_required` or `profile_limit_reached` can return the correct site Features and Pricing link; temporary connection or verification failure is not a purchase requirement.
+
+New and expanded tools:
+
+- `get_human_design_chart`: natal Human Design, using temporary birth details or one authorized profile; `get_human_design_transit_chart`: current or explicitly zoned instant without a birth, optionally overlaid on natal data. Transit does not alter natal type or authority.
+- `get_vedic_return_progression_chart`: Tithi/Rao Tajika annual returns, Tithi monthly/custom returns, five planetary returns, solar arc and direct/converse progressions. The original natal, transit, annual and Dasa tools remain.
+- `get_western_return_progression_chart`: new `custom_return`, explicit zoned instant, and lunar-cycle evidence for supported progressions. Existing return modes remain.
+- `get_bazi_profile_datapoints`: optional `at` adds annual, monthly and daily flow pillars and active DaYun; omitted `at` retains natal output.
+- `get_time_chart`: the native schema exposes `tech: "qimen"` only; supply longitude, IANA/UTC zone and the requested instant (or current time), without a birth record.
 
 ## Manual standalone installation
 
@@ -86,7 +96,7 @@ For other documented stdio-compatible hosts, download the matching .tgz and `SHA
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-npm install -g --ignore-scripts --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.4.tgz
+npm install -g --ignore-scripts --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.5.tgz
 deepdivination verify
 ```
 
