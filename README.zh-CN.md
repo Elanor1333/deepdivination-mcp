@@ -10,9 +10,9 @@
 
 DeepDivination 是中占、印占与西占的术数研究工具。本仓库只提供可在用户电脑或 AI 自己获准使用的云电脑上运行的 stdio MCP 和 AI Skill。
 
-**[获取 preview.6](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.6)** · 本机计算、可选账号连接、Mac 桌面宿主一次安装。
+**[获取 preview.7](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.7)** · 本机计算、可选账号连接、Mac 桌面宿主一次安装。
 
-历史发行：[preview.5](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.5) · [preview.4](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.4)。原下载文件和校验值保持不变。
+历史发行：[preview.6](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.6) · [preview.5](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.5) · [preview.4](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.4)。原下载文件和校验值保持不变。
 
 ## 直接使用仓库链接
 
@@ -60,9 +60,9 @@ DeepDivination 是中占、印占与西占的术数研究工具。本仓库只�
 
 在本机执行的 Codex 会话中对 AI 说：
 
-> 帮我从 DeepDivination 官方 GitHub 发行页安装 preview.6 本机 MCP。下载 macOS 安装器和校验文件，确认校验通过后向我请求批准，一次安装计算引擎、Skill 和插件注册。
+> 帮我从 DeepDivination 官方 GitHub 发行页安装 preview.7 本机 MCP。下载 macOS 安装器和校验文件，确认校验通过后向我请求批准，一次安装计算引擎、Skill 和插件注册。
 
-也可以从[发行页](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.6)下载 `install-deepdivination-macos.command` 和 `INSTALLER-SHA256SUMS`，在存放这两个文件的目录以普通用户运行一次：
+也可以从[发行页](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.7)下载 `install-deepdivination-macos.command` 和 `INSTALLER-SHA256SUMS`，在存放这两个文件的目录以普通用户运行一次：
 
 ```sh
 shasum -a 256 -c INSTALLER-SHA256SUMS && /bin/sh ./install-deepdivination-macos.command
@@ -82,11 +82,21 @@ shasum -a 256 -c INSTALLER-SHA256SUMS && /bin/sh ./install-deepdivination-macos.
 
 macOS 钥匙串或 Linux Secret Service 可以安全持久化凭据；个人隔离 Linux 云电脑若无安全系统凭据库，可明确配置 `DD_NATIVE_CREDENTIAL_MODE=session`，仅在该 MCP 进程内存中保存，退出后须重新授权。旧 preview.4/.5 仍走同机回调，以它们实际发现的功能为准。不得把登录验证码、回调或令牌交给 Agent。
 
+**持续授权（preview.7）。** 用户在官网亲自确认持续授权后，有效期至主动撤销；普通网站退出及浏览器登录会话到期不再自动撤销。账号状态、同步、档案范围、新建权限与功能权益仍会检查。工具实际返回 `authorization_duration: "until_revoked"` 才确认持续授权，旧授权不会自动升级。可以在官网「个人账号 → MCP 授权管理」弹窗内查看和撤销。
+
+云电脑、云浏览器应保留同一个已注册的 MCP、可访问的安全私有凭据库和持久状态，先通过 `status` 核实 `credential_storage`、`credential_persistence`，不要反复新授权。Mac 钥匙串或 Linux Secret Service 要求同一安全账号及凭据库；容器重建还需原私有持久状态及锁空间。无安全凭据库而显式使用会话模式时，进程重启确实需要重新授权。不要将凭据写入普通文件、环境变量、聊天或安装配置。
+
 ## 可以使用的工具
 
-Preview.6 离线可计算 **18 个专业工具**，覆盖印占、西占、八字、紫微、奇门和人类图。普通模式固定发现 **24 个工具**（18 个排盘、5 个账号业务、1 个 `connect_account`），未连接也可看到目录，但不代表已授权。建档和四大分析 `run_natal_analysis`、`run_single_profile_analysis`、`run_event_analysis`、`run_astro_search` 在调用时检查真实范围及权益。显式 `DD_NATIVE_GUEST=1` 的完全离线模式只提供 18 个计算工具。仅确认 `payment_required` 或 `profile_limit_reached` 才可能返回对应网站功能与定价入口；授权、连接或核验故障不代表需要购买。
+Preview.7 离线可计算 **18 个专业工具**，覆盖印占、西占、八字、紫微、奇门和人类图。普通模式固定发现 **24 个工具**（18 个排盘、5 个账号业务、1 个 `connect_account`），未连接也可看到目录，但不代表已授权。建档和四大分析 `run_natal_analysis`、`run_single_profile_analysis`、`run_event_analysis`、`run_astro_search` 在调用时检查真实范围及权益。显式 `DD_NATIVE_GUEST=1` 的完全离线模式只提供 18 个计算工具。仅确认 `payment_required` 或 `profile_limit_reached` 才可能返回对应网站功能与定价入口；授权、连接或核验故障不代表需要购买。
 
-新增及扩展：
+preview.7 新增及扩展：
+
+- `run_event_analysis`（事件分析）：西占 17 种、印占 18 种推演模式（共 35 种，新增 28 种），涵盖太阳弧、行星返照、自定义返照及次限/三限/小限正逆推进等。按已保存的真实事件日期计算，不是连续时间扫描；时间不明或周期有歧义时，不当作反例。
+- `run_event_analysis` 和 `run_astro_search`（星象检索）：支持十颗紫微流曜在大限、流年、流月的落宫条件；用 `ziweiCompound` 将宫位/星曜、交会、流曜中任意两类或三类，在同一已观察时段以 AND 组合。暂不支持流日落宫。
+- `run_natal_analysis`（本命分析）及 `run_single_profile_analysis`（单档分析）：支持 `ziweiCompound`，同一本命盘同时满足宫位/星曜与交会关系，只记一次计数或条件分。
+
+已有专业工具继续可用：
 
 - `run_astro_search`（星象检索）：增加西占和印占的太阳弧、次限/三限/微限正逆推进、水金火木土返照及自定义返照（包括已有西占微限在内，各13种；保留既有年、月及行运模式）。使用同一工具 prepare、execute、page，支持实际回归结果和时间证据。精确的自定义时点需含时区；印占自定义 Tithi 另指定周期与方向。
 
@@ -96,7 +106,7 @@ Preview.6 离线可计算 **18 个专业工具**，覆盖印占、西占、八�
 - `get_bazi_profile_datapoints`：可选 `at` 输出流年、流月、流日与当值大运；不传仍是本命。
 - `get_time_chart`：Native 只开放 `tech: "qimen"`；指定经度和明确时区、时刻或当前时刻，无需出生资料。
 
-**版本验证：** 本版真实 iPhone 到隔离 Linux 宿主的账号授权已验证；Mac 和 Linux 公开包实际计算、Mac 一键安装与升级均已验证。先核对同版本发行校验文件。
+**版本验证：** 手机授权、独立 Linux 私有凭据库的重启持久性已在测试环境验证。本版公开包含独立校验值、第三方许可与软件物料清单。安装前核对同版本的两个发行校验文件，实际包测试结果以发行说明为准。
 
 ## 独立手动安装
 
@@ -104,7 +114,7 @@ Preview.6 离线可计算 **18 个专业工具**，覆盖印占、西占、八�
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-npm install -g --ignore-scripts --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.6.tgz
+npm install -g --ignore-scripts --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.7.tgz
 deepdivination verify
 ```
 
