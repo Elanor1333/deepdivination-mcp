@@ -10,15 +10,17 @@
 
 DeepDivination 是中占、印占与西占的术数研究工具。本仓库只提供可在用户电脑或 AI 自己获准使用的云电脑上运行的 stdio MCP 和 AI Skill。
 
-**[获取 preview.5](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.5)** · 本机计算、可选账号连接、Mac 桌面宿主一次安装。
+**[获取 preview.6](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.6)** · 本机计算、可选账号连接、Mac 桌面宿主一次安装。
 
-历史发行：[preview.4](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.4)。原下载文件和校验值保持不变。
+历史发行：[preview.5](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.5) · [preview.4](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.4)。原下载文件和校验值保持不变。
 
 ## 直接使用仓库链接
 
 把本仓库链接和需要计算的命盘资料发给 AI，要求它读取 [SKILL.md](skills/deepdivination/SKILL.md) 并直接调用 MCP。对于游客排盘，AI 应在当前对话完成计算：优先调用已经可用的专业工具；工具缺失时，在用户电脑上获准写入的任务目录临时运行经过校验的官方 stdio MCP；本机确实无法执行时，再使用获准的 AI 云电脑。三条路径均实际调用同一个专业 MCP。
 
 **游客排盘不以永久安装、全局注册、账号登录或新建对话为前提。** AI 应在权限允许的范围内自行处理临时运行环境和工具调用，确实无法继续时才请用户操作。
+
+**只有手机聊天、没有可运行本地 MCP 的宿主？** 直接打开[DeepDivination 手机网页版](https://www.deepdivination.com/)。缺少运行环境不是未购买权益，无须重复安装、授权或付费。
 
 ## 有趣的玩法
 
@@ -58,9 +60,9 @@ DeepDivination 是中占、印占与西占的术数研究工具。本仓库只�
 
 在本机执行的 Codex 会话中对 AI 说：
 
-> 帮我从 DeepDivination 官方 GitHub 发行页安装 preview.5 本机 MCP。下载 macOS 安装器和校验文件，确认校验通过后向我请求批准，一次安装计算引擎、Skill 和插件注册。
+> 帮我从 DeepDivination 官方 GitHub 发行页安装 preview.6 本机 MCP。下载 macOS 安装器和校验文件，确认校验通过后向我请求批准，一次安装计算引擎、Skill 和插件注册。
 
-也可以从[发行页](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.5)下载 `install-deepdivination-macos.command` 和 `INSTALLER-SHA256SUMS`，在存放这两个文件的目录以普通用户运行一次：
+也可以从[发行页](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.6)下载 `install-deepdivination-macos.command` 和 `INSTALLER-SHA256SUMS`，在存放这两个文件的目录以普通用户运行一次：
 
 ```sh
 shasum -a 256 -c INSTALLER-SHA256SUMS && /bin/sh ./install-deepdivination-macos.command
@@ -74,15 +76,19 @@ shasum -a 256 -c INSTALLER-SHA256SUMS && /bin/sh ./install-deepdivination-macos.
 
 ## 连接或恢复账号
 
-对 AI 说：**「连接我的 DeepDivination 账号，把授权链接给我。」** 尚未连接时，点击工具返回的限时官网链接，在同一台 Mac 登录或注册、选择允许读取的档案及是否允许建档，再确认授权。
+对 AI 说：**「连接我的 DeepDivination 账号，把授权链接给我。」** 尚未连接时，让安装在 Mac 或获准使用的独立 Linux 云电脑上的 MCP 返回限时官网链接和核对码。手机或另一台可信设备打开官网链接，核对与对话一致的代码，登录或注册、选择允许读取的档案及是否允许建档，再亲自确认授权。回到原 MCP 查询连接状态；手机不跳回 localhost，也不需要电脑和手机处于同一网络。
 
 如果连接中断，请同一个已注册的本机 MCP 检查实际连接状态。旧授权被明确拒绝时，可以主动让 AI 重新授权并发链接；已有效连接无需新链接，临时无法核验不等于已退出账号。不要分享回调地址或凭据。[连接管理页面](https://www.deepdivination.com/native/oauth/connections)用于查看当前网站账号的已有授权，不能替代新授权链接。
 
+macOS 钥匙串或 Linux Secret Service 可以安全持久化凭据；个人隔离 Linux 云电脑若无安全系统凭据库，可明确配置 `DD_NATIVE_CREDENTIAL_MODE=session`，仅在该 MCP 进程内存中保存，退出后须重新授权。旧 preview.4/.5 仍走同机回调，以它们实际发现的功能为准。不得把登录验证码、回调或令牌交给 Agent。
+
 ## 可以使用的工具
 
-Preview.5 离线可计算 **18 个专业工具**，覆盖印占、西占、八字、紫微、奇门和人类图。普通模式固定发现 **24 个工具**（18 个排盘、5 个账号业务、1 个 `connect_account`），未连接也可看到目录，但不代表已授权。建档和四大分析 `run_natal_analysis`、`run_single_profile_analysis`、`run_event_analysis`、`run_astro_search` 在调用时检查真实范围及权益。显式 `DD_NATIVE_GUEST=1` 的完全离线模式只提供 18 个计算工具。仅确认 `payment_required` 或 `profile_limit_reached` 才可能返回对应网站功能与定价入口；授权、连接或核验故障不代表需要购买。
+Preview.6 离线可计算 **18 个专业工具**，覆盖印占、西占、八字、紫微、奇门和人类图。普通模式固定发现 **24 个工具**（18 个排盘、5 个账号业务、1 个 `connect_account`），未连接也可看到目录，但不代表已授权。建档和四大分析 `run_natal_analysis`、`run_single_profile_analysis`、`run_event_analysis`、`run_astro_search` 在调用时检查真实范围及权益。显式 `DD_NATIVE_GUEST=1` 的完全离线模式只提供 18 个计算工具。仅确认 `payment_required` 或 `profile_limit_reached` 才可能返回对应网站功能与定价入口；授权、连接或核验故障不代表需要购买。
 
 新增及扩展：
+
+- `run_astro_search`（星象检索）：增加西占和印占的太阳弧、次限/三限/微限正逆推进、水金火木土返照及自定义返照（包括已有西占微限在内，各13种；保留既有年、月及行运模式）。使用同一工具 prepare、execute、page，支持实际回归结果和时间证据。精确的自定义时点需含时区；印占自定义 Tithi 另指定周期与方向。
 
 - `get_human_design_chart`：本命人类图，支持临时出生资料或已授权档案；`get_human_design_transit_chart`：无档案也能查当前或明确时刻的过境天象，可选择本命叠加，不改变本命类型/权威。
 - `get_vedic_return_progression_chart`：Tithi / Rao Tajika 年盘、月返、自定义 Tithi、五行星返照、太阳弧及次限/三限/微限正逆推，原本命、行运、年盘、大运工具保留。
@@ -90,13 +96,15 @@ Preview.5 离线可计算 **18 个专业工具**，覆盖印占、西占、八�
 - `get_bazi_profile_datapoints`：可选 `at` 输出流年、流月、流日与当值大运；不传仍是本命。
 - `get_time_chart`：Native 只开放 `tech: "qimen"`；指定经度和明确时区、时刻或当前时刻，无需出生资料。
 
+**版本验证：** 本版真实 iPhone 到隔离 Linux 宿主的账号授权已验证；Mac 和 Linux 公开包实际计算、Mac 一键安装与升级均已验证。先核对同版本发行校验文件。
+
 ## 独立手动安装
 
 如果使用其它支持本机 stdio 的客户端，从发行页取得对应版本 .tgz 和 `SHA256SUMS`。需要支持的 Node.js 版本、完整 ICU 和匹配的时区数据，并通过自检：
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-npm install -g --ignore-scripts --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.5.tgz
+npm install -g --ignore-scripts --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.6.tgz
 deepdivination verify
 ```
 
