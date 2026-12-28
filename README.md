@@ -10,11 +10,11 @@
 
 DeepDivination provides professional Chinese, Indian and Western astrology research tools. This repository is dedicated to its local stdio MCP and AI Skill.
 
-**[Get preview.9 (pre-release)](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.9)** · Local calculation, optional account connection, one installation on supported Mac Codex hosts.
+**[Get preview.10 (pre-release)](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.10)** · Local calculation, optional account connection, one installation on supported Mac Codex hosts.
 
 **Pre-release boundary:** the new remote-account bridge for local professional analyses is available only in the authorized test environment. The production account connector is not open. Existing production Native account connection and guest offline charts are unchanged. Users not testing this bridge may keep [preview.8](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.8).
 
-Previous releases: [preview.8](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.8) · [preview.7](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.7) · [preview.6](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.6) · [preview.5](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.5) · [preview.4](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.4). Their downloads and checksums remain unchanged.
+Previous releases: [preview.9](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.9) · [preview.8](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.8) · [preview.7](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.7) · [preview.6](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.6) · [preview.5](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.5) · [preview.4](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.4). Their downloads and checksums remain unchanged.
 
 ## Use the repository link directly
 
@@ -62,9 +62,9 @@ You can begin with temporary birth inputs as a guest. Research across synced pro
 
 Ask your locally executing Codex AI:
 
-> Install DeepDivination local MCP preview.9 pre-release from its official GitHub release. Download the macOS installer and its checksum file, verify them, and ask for my approval before running the installer. Install the local engine, Skill and plugin together.
+> Install DeepDivination local MCP preview.10 pre-release from its official GitHub release. Download the macOS installer and its checksum file, verify them, and ask for my approval before running the installer. Install the local engine, Skill and plugin together.
 
-Alternatively, download `install-deepdivination-macos.command` and `INSTALLER-SHA256SUMS` from the [pre-release](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.9), then run this once in their download directory as your normal user:
+Alternatively, download `install-deepdivination-macos.command` and `INSTALLER-SHA256SUMS` from the [pre-release](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.10), then run this once in their download directory as your normal user:
 
 ```sh
 shasum -a 256 -c INSTALLER-SHA256SUMS && /bin/sh ./install-deepdivination-macos.command
@@ -90,11 +90,17 @@ For cloud computers or cloud browsers, keep the same registered MCP and its priv
 
 ## Available tools
 
-Preview.9 preserves **19 guest professional calculation tools** covering Vedic and Western astrology, Ba Zi, Zi Wei, Qi Men, Human Design and Liuyao. Normal discovery initially lists **27 tools** (19 guest calculations + seven account business tools + `connect_account`), up to **32** with verified separate permissions for three profile-management tools and two restricted libraries. Discovery does not grant access or a paid entitlement. Forced offline `DD_NATIVE_GUEST=1` exposes only the 19 guest tools. Existing installations do not update automatically; historical preview.7 remains 24 normally discovered and 18 forced-guest tools. Check the running host’s actual catalog.
+Preview.10 preserves **19 guest professional calculation tools** covering Vedic and Western astrology, Ba Zi, Zi Wei, Qi Men, Human Design and Liuyao. Normal discovery initially lists **27 tools** (19 guest calculations + seven account business tools + `connect_account`), up to **32** with verified separate permissions for three profile-management tools and two restricted libraries. Discovery does not grant access or a paid entitlement. Forced offline `DD_NATIVE_GUEST=1` exposes only the 19 guest tools. Existing installations do not update automatically; historical preview.7 remains 24 normally discovered and 18 forced-guest tools. Check the running host’s actual catalog.
 
 **Ordinary charts, including transits, returns and progressions, and guest Liuyao do not require purchase.** Local MCP natal analysis, single-profile analysis, event analysis, Astro Search, analysis capabilities and saved-preset reads require an active All Access entitlement (the same eligibility as unlimited saved profiles). Temporary free website Agent or analysis access does not grant those local professional tools. All Access includes single-profile analysis; no second single-profile purchase is needed. The current one-month All Access plan is USD 7 / CNY 31, including the four analyses, expanded profile quota and Agent access, not model usage credits; see the [official Features and Pricing page](https://www.deepdivination.com/features/#pricing) for actual pricing. Only verified `payment_required` or `profile_limit_reached` results warrant the official pricing link returned by the tool. Login, consent, verification or sync failure is not a purchase requirement. Free accounts can save ten distinct profiles; temporary charts are not subject to this saved-profile quota.
 
-### New in preview.9 (pre-release)
+### Fixed in preview.10 (pre-release)
+
+- The test-only local-analysis bridge now waits up to 45 seconds for the exact official proof request instead of aborting at 20 seconds. The ordinary Native login and token APIs retain their existing time limits. The official connector also reduces redundant sequential authority reads without removing any live permission, membership, revocation or final-state checks.
+- Preparing a delegated local analysis does **not** require separate Native account login, even if the local account status is not connected or awaiting approval. Invalid original analysis parameters, a timed-out response and rejected authorization are distinct outcomes. Do not start a separate device flow or replay a consumed proof to handle these errors.
+- The installed package passed an isolated synthetic official-account end-to-end test with a genuine 21-second delayed second HTTP reply, actual signature/SQL authority checks and a real local natal calculation, without Native credentials. A retest in the actual third-party platform is still required.
+
+### Preserved preview.9 features
 
 - Active profile discovery no longer mixes independent archive snapshots or trashed originals. Explicit archive queries or an already authorized archive-member ID read the corresponding historical snapshot without deduplicating distinct people by name.
 - A narrowly scoped remote-account proof can authorize one exact local professional-analysis job. Native `connect_account` `prepare_local_analysis` produces a public signed challenge; the separately authorized official account connector verifies the real account and entitlement through `authorize_local_analysis`. The original Native tool uses `local_authorization` and computes locally. The bridge is **test-only**, with explicitly approved test access and matching environment; the production account connector is not open. Existing ordinary Native production login and guest calculations retain their original behavior. Never transfer OAuth credentials or treat an `allowed` hint as authority.
@@ -126,11 +132,11 @@ Existing professional tools also include:
 - `get_bazi_profile_datapoints`: optional `at` adds annual, monthly and daily flow pillars and active DaYun; omitted `at` retains natal output.
 - `get_time_chart`: the native schema exposes `tech: "qimen"` only; supply longitude, IANA/UTC zone and the requested instant (or current time), without a birth record.
 
-**Pre-release validation:** preview.9 was checked by isolated runtime package installation, file-manifest and tool-catalog validation, and synthetic end-to-end local-analysis authorization over both official environment shapes. Real joint platform use, cross-VM behavior and production bridge rollout remain unverified. Previous release assets and validation records are unchanged. This pre-release has four attachments (runtime archive, installer and their two checksum files); third-party notices and an SBOM are included in the runtime archive.
+**Pre-release validation:** preview.10 was checked by isolated runtime package installation, file-manifest and tool-catalog validation, and synthetic end-to-end local-analysis authorization over both official environment shapes. Real joint platform use, cross-VM behavior and production bridge rollout remain unverified. Previous release assets and validation records are unchanged. This pre-release has four attachments (runtime archive, installer and their two checksum files); third-party notices and an SBOM are included in the runtime archive.
 
-- Runtime archive SHA256: `30585261eebb8c39cbb0cbb1a9c4f3a9c6b8956528d56432c1330f32b4958b2a`
-- Installer SHA256: `3fad12dc1d4a0c9e0bc40aa888b09c3ce4b1e2fa9477ab1061a4ce270c135ac4`
-- Skill SHA256 for this version: `8498648d1fd7aad90874135fcb9600376a7c519ce7a574f09d2e581abf742ffb`
+- Runtime archive SHA256: `7af1b19e764db65399239cdac6f895ccbf785c9ae753eb69e3c1d5b0557f27b7`
+- Installer SHA256: `ca64357477a137ad2745e5f50c98da174715499b36b5cd28d0312d12c30d56cb`
+- Skill SHA256 for this version: `8aad7151ff3e5666f31173cd36200a6faeea167be94e8e30181ab5528459b361`
 
 If the matching versioned release assets are not yet available, do not install; never substitute a previous version’s checksums.
 
@@ -140,7 +146,7 @@ For other documented stdio-compatible hosts, download the matching .tgz and `SHA
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-npm install -g --ignore-scripts --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.9.tgz
+npm install -g --ignore-scripts --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.10.tgz
 deepdivination verify
 ```
 

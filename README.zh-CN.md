@@ -10,11 +10,11 @@
 
 DeepDivination 是中占、印占与西占的术数研究工具。本仓库只提供可在用户电脑或 AI 自己获准使用的云电脑上运行的 stdio MCP 和 AI Skill。
 
-**[获取 preview.9 预发布版](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.9)** · 本机计算、可选账号连接、Mac 桌面宿主一次安装。
+**[获取 preview.10 预发布版](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.10)** · 本机计算、可选账号连接、Mac 桌面宿主一次安装。
 
 **预发布边界：** 新云账号联动的本地四大分析桥仅获准测试环境可用；正式站尚未开放该云账号入口。普通游客排盘与既有正式站本机账号授权方式保持不变。不测试联动的用户可继续使用 [preview.8](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.8)。
 
-历史发行：[preview.8](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.8) · [preview.7](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.7) · [preview.6](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.6) · [preview.5](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.5) · [preview.4](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.4)。原下载文件和校验值保持不变。
+历史发行：[preview.9](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.9) · [preview.8](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.8) · [preview.7](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.7) · [preview.6](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.6) · [preview.5](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.5) · [preview.4](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.4)。原下载文件和校验值保持不变。
 
 ## 直接使用仓库链接
 
@@ -62,9 +62,9 @@ DeepDivination 是中占、印占与西占的术数研究工具。本仓库只�
 
 在本机执行的 Codex 会话中对 AI 说：
 
-> 帮我从 DeepDivination 官方 GitHub 发行页安装 preview.9 预发布版本机 MCP。下载 macOS 安装器和校验文件，确认校验通过后向我请求批准，一次安装计算引擎、Skill 和插件注册。
+> 帮我从 DeepDivination 官方 GitHub 发行页安装 preview.10 预发布版本机 MCP。下载 macOS 安装器和校验文件，确认校验通过后向我请求批准，一次安装计算引擎、Skill 和插件注册。
 
-也可以从[预发布发行页](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.9)下载 `install-deepdivination-macos.command` 和 `INSTALLER-SHA256SUMS`，在存放这两个文件的目录以普通用户运行一次：
+也可以从[预发布发行页](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.10)下载 `install-deepdivination-macos.command` 和 `INSTALLER-SHA256SUMS`，在存放这两个文件的目录以普通用户运行一次：
 
 ```sh
 shasum -a 256 -c INSTALLER-SHA256SUMS && /bin/sh ./install-deepdivination-macos.command
@@ -90,11 +90,17 @@ macOS 钥匙串或 Linux Secret Service 可以安全持久化凭据；个人隔�
 
 ## 可以使用的工具
 
-Preview.8 游客模式提供 **19 个专业计算工具**，覆盖印占、西占、八字、紫微、奇门、人类图与六爻。普通模式初始发现 **27 个工具**（19 个游客计算、7 个账号业务、1 个 `connect_account`）；独立授权的三项档案管理工具与两项资料库工具经核验后最多 **32 个**。目录可见不表示已授权或已购买；显式 `DD_NATIVE_GUEST=1` 完全离线，只提供 19 个计算工具。已安装的旧版本不会自动更新，历史 preview.7 仍是普通 24 项、游客 18 项；以宿主实际发现的工具为准。
+Preview.10 游客模式提供 **19 个专业计算工具**，覆盖印占、西占、八字、紫微、奇门、人类图与六爻。普通模式初始发现 **27 个工具**（19 个游客计算、7 个账号业务、1 个 `connect_account`）；独立授权的三项档案管理工具与两项资料库工具经核验后最多 **32 个**。目录可见不表示已授权或已购买；显式 `DD_NATIVE_GUEST=1` 完全离线，只提供 19 个计算工具。已安装的旧版本不会自动更新，历史 preview.7 仍是普通 24 项、游客 18 项；以宿主实际发现的工具为准。
 
 **普通排盘（含行运、返照及推进）和游客六爻不需要购买。** 本机 MCP 的本命分析、单档分析、事件分析、星象检索、分析能力查询及预设读取均须有效全功能权益（与不限档案保存数量资格一致），网站智能体或分析限时免费不等于本机专业分析权限；全功能权益已包含单档分析，无需另购。当前一月全功能 $7／¥31，含四大分析、档案额度扩展及智能体使用权限，不含模型调用额度，以[官网功能及定价介绍](https://www.deepdivination.com/features/#pricing)为准。仅在实际返回 `payment_required` 或 `profile_limit_reached` 时，才使用回执给出的官方定价链接；登录、授权、核验或同步失败并非购买要求。免费账号可保存十份不同身份的档案，临时排盘不受此限制。
 
-### preview.9 预发布新增
+### preview.10 预发布修复
+
+- 仅受限联动的官网单次证明请求等待上限从20秒延长至45秒，原有账号登录和令牌接口不变。测试端优化独立授权查询的并行读取，不减少实时权限、付费、撤销、档案版本和最终校验。
+- 云端账号联动**不需要再独立授权本机账号**，即使本机账号状态显示未连接或等待授权。参数错误、网络回执超时与实际授权拒绝是不同情况，不应为此重复发起设备授权或重放一次性证明。
+- 新版实际安装包通过合成账号授权、真实签名及数据库验证、第二次 HTTP 回执故意延迟21秒后本地本命计算的全链验收，无本机账号凭据；实际第三方平台仍需用新版复测。
+
+### 延续 preview.9 功能
 
 - 默认活动档案查询不混入档案包历史副本或回收站原件；明确指定历史来源及已授权的包成员 ID 才读取对应历史副本。同名的真实独立档案不合并。
 - 新增受限本地分析授权桥：远程账号连接器核实真实账号权限与全功能权益，原四大分析在本地完成。仅在获得明确测试许可、同一测试 origin 与官方账号连接器实际提供 `authorize_local_analysis` 的情况下，使用 Native `connect_account` 的 `prepare_local_analysis` 及原工具的 `local_authorization`。不转交或复制 OAuth 凭据，不能以返回 `allowed` 作为执行授权；正式站云账号连接器尚未开放，不自动切换测试环境。普通本机登录和游客计算不依赖新桥。
@@ -126,11 +132,11 @@ Preview.8 游客模式提供 **19 个专业计算工具**，覆盖印占、西�
 - `get_bazi_profile_datapoints`：可选 `at` 输出流年、流月、流日与当值大运；不传仍是本命。
 - `get_time_chart`：Native 只开放 `tech: "qimen"`；指定经度和明确时区、时刻或当前时刻，无需出生资料。
 
-**版本验证：** preview.9 是预发布版，完成独立运行包安装、文件校验、普通/强制游客工具目录及合成双环境本机分析桥验证；实际正式站云账号联动与真实平台跨虚拟机尚未验收。历史版本的原验证记录与附件不变。四个本版发行附件包含安装器、运行包和各自 SHA256 校验文件；运行包内含第三方许可与软件物料清单。
+**版本验证：** preview.10 是预发布版，完成独立运行包安装、文件校验、普通/强制游客工具目录及合成双环境本机分析桥验证及实际安装包21秒延迟回执闭环测试；实际正式站云账号联动与真实平台跨虚拟机尚未验收。历史版本的原验证记录与附件不变。四个本版发行附件包含安装器、运行包和各自 SHA256 校验文件；运行包内含第三方许可与软件物料清单。
 
-- 运行包 SHA256：`30585261eebb8c39cbb0cbb1a9c4f3a9c6b8956528d56432c1330f32b4958b2a`
-- 安装器 SHA256：`3fad12dc1d4a0c9e0bc40aa888b09c3ce4b1e2fa9477ab1061a4ce270c135ac4`
-- 本版本 Skill SHA256：`8498648d1fd7aad90874135fcb9600376a7c519ce7a574f09d2e581abf742ffb`
+- 运行包 SHA256：`7af1b19e764db65399239cdac6f895ccbf785c9ae753eb69e3c1d5b0557f27b7`
+- 安装器 SHA256：`ca64357477a137ad2745e5f50c98da174715499b36b5cd28d0312d12c30d56cb`
+- 本版本 Skill SHA256：`8aad7151ff3e5666f31173cd36200a6faeea167be94e8e30181ab5528459b361`
 
 如对应版本发行附件尚不可取得，请勿安装，不要使用旧版校验值替代。
 
@@ -140,7 +146,7 @@ Preview.8 游客模式提供 **19 个专业计算工具**，覆盖印占、西�
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-npm install -g --ignore-scripts --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.9.tgz
+npm install -g --ignore-scripts --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.10.tgz
 deepdivination verify
 ```
 
