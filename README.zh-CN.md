@@ -10,9 +10,9 @@
 
 DeepDivination 是中占、印占与西占的术数研究工具。本仓库只提供可在用户电脑或 AI 自己获准使用的云电脑上运行的 stdio MCP 和 AI Skill。
 
-**[获取 preview.7](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.7)** · 本机计算、可选账号连接、Mac 桌面宿主一次安装。
+**[获取 preview.8](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.8)** · 本机计算、可选账号连接、Mac 桌面宿主一次安装。
 
-历史发行：[preview.6](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.6) · [preview.5](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.5) · [preview.4](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.4)。原下载文件和校验值保持不变。
+历史发行：[preview.7](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.7) · [preview.6](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.6) · [preview.5](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.5) · [preview.4](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.4)。原下载文件和校验值保持不变。
 
 ## 直接使用仓库链接
 
@@ -60,9 +60,9 @@ DeepDivination 是中占、印占与西占的术数研究工具。本仓库只�
 
 在本机执行的 Codex 会话中对 AI 说：
 
-> 帮我从 DeepDivination 官方 GitHub 发行页安装 preview.7 本机 MCP。下载 macOS 安装器和校验文件，确认校验通过后向我请求批准，一次安装计算引擎、Skill 和插件注册。
+> 帮我从 DeepDivination 官方 GitHub 发行页安装 preview.8 本机 MCP。下载 macOS 安装器和校验文件，确认校验通过后向我请求批准，一次安装计算引擎、Skill 和插件注册。
 
-也可以从[发行页](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.7)下载 `install-deepdivination-macos.command` 和 `INSTALLER-SHA256SUMS`，在存放这两个文件的目录以普通用户运行一次：
+也可以从[发行页](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.8)下载 `install-deepdivination-macos.command` 和 `INSTALLER-SHA256SUMS`，在存放这两个文件的目录以普通用户运行一次：
 
 ```sh
 shasum -a 256 -c INSTALLER-SHA256SUMS && /bin/sh ./install-deepdivination-macos.command
@@ -72,7 +72,7 @@ shasum -a 256 -c INSTALLER-SHA256SUMS && /bin/sh ./install-deepdivination-macos.
 
 长期安装后，后续会话可按需要重新加载宿主工具。如果当前会话无法重新加载，AI 仍应按 Skill 的任务级临时运行方式完成当前游客排盘。不要重复注册另一个同名 MCP 或复制另一份 Skill。仅手填出生资料的排盘无需连接账号。
 
-已在 Apple Silicon Mac 的 Codex CLI 0.175 与 ChatGPT 桌面内置本地引擎 0.179 验证。Intel 运行环境的官方归档已校验，但未在 Intel 真机测试，ChatGPT 桌面插件完整 UI 也尚未独立验收。无法执行程序的纯聊天环境不能运行 stdio MCP；但如果 AI 自己具备获准使用的云电脑，本机不可用时可以在云电脑运行同一 MCP 程序并以游客方式计算，不会转移 Mac 账号凭据。本发布不是正式插件商店上架，也不是远程 MCP 地址。
+已在 Apple Silicon Mac 的 Codex CLI 0.175.0 与 ChatGPT 桌面内置本地引擎 0.180.0-alpha.5.1 验证。Intel 运行环境的官方归档已校验，但未在 Intel 真机测试，ChatGPT 桌面插件完整 UI 也尚未独立验收。无法执行程序的纯聊天环境不能运行 stdio MCP；但如果 AI 自己具备获准使用的云电脑，本机不可用时可以在云电脑运行同一 MCP 程序并以游客方式计算，不会转移 Mac 账号凭据。本发布不是正式插件商店上架，也不是远程 MCP 地址。
 
 ## 连接或恢复账号
 
@@ -82,15 +82,27 @@ shasum -a 256 -c INSTALLER-SHA256SUMS && /bin/sh ./install-deepdivination-macos.
 
 macOS 钥匙串或 Linux Secret Service 可以安全持久化凭据；个人隔离 Linux 云电脑若无安全系统凭据库，可明确配置 `DD_NATIVE_CREDENTIAL_MODE=session`，仅在该 MCP 进程内存中保存，退出后须重新授权。旧 preview.4/.5 仍走同机回调，以它们实际发现的功能为准。不得把登录验证码、回调或令牌交给 Agent。
 
-**持续授权（preview.7）。** 用户在官网亲自确认持续授权后，有效期至主动撤销；普通网站退出及浏览器登录会话到期不再自动撤销。账号状态、同步、档案范围、新建权限与功能权益仍会检查。工具实际返回 `authorization_duration: "until_revoked"` 才确认持续授权，旧授权不会自动升级。可以在官网「个人账号 → MCP 授权管理」弹窗内查看和撤销。
+**持续授权（自 preview.7 起）。** 用户在官网亲自确认持续授权后，有效期至主动撤销；普通网站退出及浏览器登录会话到期不再自动撤销。账号状态、同步、档案范围、新建权限与功能权益仍会检查。工具实际返回 `authorization_duration: "until_revoked"` 才确认持续授权，旧授权不会自动升级。可以在官网「个人账号 → MCP 授权管理」弹窗内查看和撤销。
 
 云电脑、云浏览器应保留同一个已注册的 MCP、可访问的安全私有凭据库和持久状态，先通过 `status` 核实 `credential_storage`、`credential_persistence`，不要反复新授权。Mac 钥匙串或 Linux Secret Service 要求同一安全账号及凭据库；容器重建还需原私有持久状态及锁空间。无安全凭据库而显式使用会话模式时，进程重启确实需要重新授权。不要将凭据写入普通文件、环境变量、聊天或安装配置。
 
 ## 可以使用的工具
 
-Preview.7 离线可计算 **18 个专业工具**，覆盖印占、西占、八字、紫微、奇门和人类图。普通模式固定发现 **24 个工具**（18 个排盘、5 个账号业务、1 个 `connect_account`），未连接也可看到目录，但不代表已授权。建档和四大分析 `run_natal_analysis`、`run_single_profile_analysis`、`run_event_analysis`、`run_astro_search` 在调用时检查真实范围及权益。显式 `DD_NATIVE_GUEST=1` 的完全离线模式只提供 18 个计算工具。仅确认 `payment_required` 或 `profile_limit_reached` 才可能返回对应网站功能与定价入口；授权、连接或核验故障不代表需要购买。
+Preview.8 游客模式提供 **19 个专业计算工具**，覆盖印占、西占、八字、紫微、奇门、人类图与六爻。普通模式初始发现 **27 个工具**（19 个游客计算、7 个账号业务、1 个 `connect_account`）；独立授权的三项档案管理工具与两项资料库工具经核验后最多 **32 个**。目录可见不表示已授权或已购买；显式 `DD_NATIVE_GUEST=1` 完全离线，只提供 19 个计算工具。已安装的旧版本不会自动更新，历史 preview.7 仍是普通 24 项、游客 18 项；以宿主实际发现的工具为准。
 
-preview.7 新增及扩展：
+**普通排盘（含行运、返照及推进）和游客六爻不需要购买。** 本机 MCP 的本命分析、单档分析、事件分析、星象检索、分析能力查询及预设读取均须有效全功能权益（与不限档案保存数量资格一致），网站智能体或分析限时免费不等于本机专业分析权限；全功能权益已包含单档分析，无需另购。当前一月全功能 $7／¥31，含四大分析、档案额度扩展及智能体使用权限，不含模型调用额度，以[官网功能及定价介绍](https://www.deepdivination.com/features/#pricing)为准。仅在实际返回 `payment_required` 或 `profile_limit_reached` 时，才使用回执给出的官方定价链接；登录、授权、核验或同步失败并非购买要求。免费账号可保存十份不同身份的档案，临时排盘不受此限制。
+
+### preview.8 新增
+
+- `query_user_profiles`：分页 `list`、按完整姓名 `find`、按明确档案 ID `get`。单档返回实际授权的已存字段、事件日期/年龄/标签；正文需单独 `events:read` 授权，MBTI 与荣格功能需既有网站本命披露权限；不返回私人备注或性别自述。排盘工具可直接使用已授权档案 ID。
+- `create_user_profile`：按明确请求及现有权限建档，核对真实出生资料和时区；只有 `status:saved` 才确认已保存。超过实际免费额度才提示相应权益。
+- `update_user_profile`、`delete_user_profile`、`archive_user_profile`：三个写权限独立授权，旧授权不自动扩大；编辑只改指定字段，删除仅移入 30 天可恢复回收站，归档为复制独立快照而非移动原档或覆盖已有快照。已有档案包仅全档案范围且有归档权限时可查询和选择；每次实际写入均须本人打开官网核对链接确认，再按原 `request_id` 查看结果。
+- `query_analysis_presets`：独立授权后读取授权档案范围内的同步预设，实际调用仍需有效全功能权益。不会自动编辑或执行预设。
+- `get_analysis_capabilities`：按实际授权查询现有分析能力和参数；不读取档案，也不执行分析。
+- `query_registered_knowledge`：具备网站智能体使用权益并独立授权后，仅只读十二星座的原创象征解读节选（中、英），不是完整网站知识库；不读取或编辑私人知识。
+- `cast_liuyao`：无需账号或人物资料，支持设备随机铜钱及用户明确提供数字起卦；返回机械卦象和真实 UTC 起卦时刻，不自动保存。
+
+### 保留 preview.7 的扩展
 
 - `run_event_analysis`（事件分析）：西占 17 种、印占 18 种推演模式（共 35 种，新增 28 种），涵盖太阳弧、行星返照、自定义返照及次限/三限/小限正逆推进等。按已保存的真实事件日期计算，不是连续时间扫描；时间不明或周期有歧义时，不当作反例。
 - `run_event_analysis` 和 `run_astro_search`（星象检索）：支持十颗紫微流曜在大限、流年、流月的落宫条件；用 `ziweiCompound` 将宫位/星曜、交会、流曜中任意两类或三类，在同一已观察时段以 AND 组合。暂不支持流日落宫。
@@ -106,15 +118,21 @@ preview.7 新增及扩展：
 - `get_bazi_profile_datapoints`：可选 `at` 输出流年、流月、流日与当值大运；不传仍是本命。
 - `get_time_chart`：Native 只开放 `tech: "qimen"`；指定经度和明确时区、时刻或当前时刻，无需出生资料。
 
-**版本验证：** 手机授权、独立 Linux 私有凭据库的重启持久性已在测试环境验证。本版公开包含独立校验值、第三方许可与软件物料清单。安装前核对同版本的两个发行校验文件，实际包测试结果以发行说明为准。
+**版本验证：** 以对应发行附件的校验文件为准；原 preview.7 的手机授权和独立 Linux 私有凭据库重启持久性测试保持有效历史记录，实际包测试以本版发行说明为准。preview.8 四附件包含安装器、运行包和两个各自的 SHA256 校验文件，并包含第三方许可与软件物料清单。
+
+- 运行包 SHA256：`028a2bd9e1d2b2d7bdffc4b5fc3e614006e05c0a636addce4bbff1269aa1d65c`
+- 安装器 SHA256：`25052776c698bc1466d84f2254ae72d7bb8cb701e4e3ff68004099a4dfbe89eb`
+- 本版本 Skill SHA256：`2a52270fdfde3b2ceab0105b67e2b1c79c6bbd9260f36d5bb7730590f4538c81`
+
+如对应版本发行附件尚不可取得，请勿安装，不要使用旧版校验值替代。
 
 ## 独立手动安装
 
-如果使用其它支持本机 stdio 的客户端，从发行页取得对应版本 .tgz 和 `SHA256SUMS`。需要支持的 Node.js 版本、完整 ICU 和匹配的时区数据，并通过自检：
+如果使用其它支持本机 stdio 的客户端，从发行页取得对应版本 .tgz 和 `SHA256SUMS`。建议使用与发行包匹配的官方 Node.js 24.24.0（完整 ICU 78.3、tzdata 2026e）；其他运行环境须先通过实际自检：
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-npm install -g --ignore-scripts --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.7.tgz
+npm install -g --ignore-scripts --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.8.tgz
 deepdivination verify
 ```
 
@@ -131,4 +149,4 @@ Linux 仍使用原有 `deepdivination login` 流程；Windows 仅游客模式。
 
 [SKILL.md](skills/deepdivination/SKILL.md) 包含工具名称、参数示例及账号恢复与授权规则。Skill 本身不执行排盘，以宿主实际发现的工具及参数为准。
 
-游客排盘在执行程序的电脑（用户本机或获准使用的 AI 云电脑）完成，不由 DeepDivination 网站代算；账号授权、云档案、权益确认与建档需联网，云端 AI 可能处理聊天输入与工具结果。须提供 IANA 时区或明确 UTC 偏移。不附带未获再分发许可的恒星/Paran 资料、现代易经释义及奇门格局表；奇门机械排盘仍可用，依赖缺失资料的分析不会执行。结果用于象征性研究和自我观察，不是科学预测或高风险决策依据。
+游客排盘在执行程序的电脑（用户本机或获准使用的 AI 云电脑）完成，不由 DeepDivination 网站代算；账号授权、云档案、权益确认与档案管理需联网，云端 AI 可能处理聊天输入与工具结果。须提供 IANA 时区或明确 UTC 偏移。不附带未获再分发许可的恒星/Paran 资料、现代易经释义及奇门格局表；奇门机械排盘仍可用，依赖缺失资料的分析不会执行。结果用于象征性研究和自我观察，不是科学预测或高风险决策依据。

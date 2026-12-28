@@ -10,9 +10,9 @@
 
 DeepDivination provides professional Chinese, Indian and Western astrology research tools. This repository is dedicated to its local stdio MCP and AI Skill.
 
-**[Get preview.7](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.7)** · Local calculation, optional account connection, one installation on supported Mac Codex hosts.
+**[Get preview.8](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.8)** · Local calculation, optional account connection, one installation on supported Mac Codex hosts.
 
-Previous releases: [preview.6](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.6) · [preview.5](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.5) · [preview.4](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.4). Their downloads and checksums remain unchanged.
+Previous releases: [preview.7](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.7) · [preview.6](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.6) · [preview.5](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.5) · [preview.4](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.4). Their downloads and checksums remain unchanged.
 
 ## Use the repository link directly
 
@@ -60,9 +60,9 @@ You can begin with temporary birth inputs as a guest. Research across synced pro
 
 Ask your locally executing Codex AI:
 
-> Install DeepDivination local MCP preview.7 from its official GitHub release. Download the macOS installer and its checksum file, verify them, and ask for my approval before running the installer. Install the local engine, Skill and plugin together.
+> Install DeepDivination local MCP preview.8 from its official GitHub release. Download the macOS installer and its checksum file, verify them, and ask for my approval before running the installer. Install the local engine, Skill and plugin together.
 
-Alternatively, download `install-deepdivination-macos.command` and `INSTALLER-SHA256SUMS` from the [release](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.7), then run this once in their download directory as your normal user:
+Alternatively, download `install-deepdivination-macos.command` and `INSTALLER-SHA256SUMS` from the [release](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.8), then run this once in their download directory as your normal user:
 
 ```sh
 shasum -a 256 -c INSTALLER-SHA256SUMS && /bin/sh ./install-deepdivination-macos.command
@@ -72,7 +72,7 @@ The installer obtains the integrity-pinned runtime and dependency from official 
 
 For future sessions, reload the host's tools if necessary. If the current conversation cannot reload them, the AI should still finish the current guest calculation using the task-local path in the Skill. Do not register another server or copy a second Skill. Temporary birth data does not require account connection.
 
-Verified on Apple Silicon Mac with Codex CLI 0.175 and the ChatGPT desktop local engine 0.179. Intel runtime archives verified; Intel hardware and the full ChatGPT desktop plugin UI are not yet independently tested. A plain chat without a runnable computer cannot launch stdio MCP. If the AI has an authorized cloud execution environment, the Skill instructs it to use the same released MCP for guest calculation when the local route is unavailable. No Mac account credentials are transferred. This is not an official directory listing or a remote MCP URL.
+Verified on Apple Silicon Mac with Codex CLI 0.175.0 and the ChatGPT desktop local engine 0.180.0-alpha.5.1. Intel runtime archives verified; Intel hardware and the full ChatGPT desktop plugin UI are not yet independently tested. A plain chat without a runnable computer cannot launch stdio MCP. If the AI has an authorized cloud execution environment, the Skill instructs it to use the same released MCP for guest calculation when the local route is unavailable. No Mac account credentials are transferred. This is not an official directory listing or a remote MCP URL.
 
 ## Connect or recover your account
 
@@ -82,15 +82,27 @@ If a connection stops working, ask the same registered host to check its status.
 
 macOS Keychain and Linux Secret Service securely persist connections. An isolated Linux cloud host without a system vault may explicitly use `DD_NATIVE_CREDENTIAL_MODE=session`; authorization lasts only in that process, and a restart needs new consent. Earlier preview.4/.5 keep their original same-device callback flow. Never give an AI login codes, callback URLs or credentials.
 
-**Ongoing consent (preview.7).** After you explicitly choose ongoing consent on the website, the MCP authorization remains valid until revoked; ordinary website logout or browser-session expiry does not revoke it. Account eligibility, scoped profile permissions and current tool entitlements are still checked. The actual `authorization_duration: "until_revoked"` status confirms the new policy; old grants are not silently upgraded. View or revoke it in Personal account → MCP authorization management, without leaving the account dialog.
+**Ongoing consent (since preview.7).** After you explicitly choose ongoing consent on the website, the MCP authorization remains valid until revoked; ordinary website logout or browser-session expiry does not revoke it. Account eligibility, scoped profile permissions and current tool entitlements are still checked. The actual `authorization_duration: "until_revoked"` status confirms the new policy; old grants are not silently upgraded. View or revoke it in Personal account → MCP authorization management, without leaving the account dialog.
 
 For cloud computers or cloud browsers, keep the same registered MCP and its private secure vault and durable state. Check the actual `status`, `credential_storage` and `credential_persistence` before starting a new authorization. Mac Keychain or Linux Secret Service persistence requires the same OS account and vault; container recreation requires the same private durable state and lock namespace. Explicit session-only mode needs new consent after process restart. Never store credentials in chat, plain files, environment variables or package settings.
 
 ## Available tools
 
-Preview.7 provides **18 offline professional chart tools** across Indian astrology, Western astrology, Ba Zi, Zi Wei, Qi Men and Human Design. Normal discovery is stable at **24 tools** (18 chart tools + five account-only business tools + `connect_account`), including before authorization. This does not confer account access: creation and the four analyses (`run_natal_analysis`, `run_single_profile_analysis`, `run_event_analysis`, `run_astro_search`) each check live scope and entitlements. Forced offline `DD_NATIVE_GUEST=1` exposes only the 18 chart tools. A verified `payment_required` or `profile_limit_reached` can return the correct site Features and Pricing link; temporary connection or verification failure is not a purchase requirement.
+Preview.8 provides **19 guest professional calculation tools** covering Vedic and Western astrology, Ba Zi, Zi Wei, Qi Men, Human Design and Liuyao. Normal discovery initially lists **27 tools** (19 guest calculations + seven account business tools + `connect_account`), up to **32** with verified separate permissions for three profile-management tools and two restricted libraries. Discovery does not grant access or a paid entitlement. Forced offline `DD_NATIVE_GUEST=1` exposes only the 19 guest tools. Existing installations do not update automatically; historical preview.7 remains 24 normally discovered and 18 forced-guest tools. Check the running host’s actual catalog.
 
-New in preview.7:
+**Ordinary charts, including transits, returns and progressions, and guest Liuyao do not require purchase.** Local MCP natal analysis, single-profile analysis, event analysis, Astro Search, analysis capabilities and saved-preset reads require an active All Access entitlement (the same eligibility as unlimited saved profiles). Temporary free website Agent or analysis access does not grant those local professional tools. All Access includes single-profile analysis; no second single-profile purchase is needed. The current one-month All Access plan is USD 7 / CNY 31, including the four analyses, expanded profile quota and Agent access, not model usage credits; see the [official Features and Pricing page](https://www.deepdivination.com/features/#pricing) for actual pricing. Only verified `payment_required` or `profile_limit_reached` results warrant the official pricing link returned by the tool. Login, consent, verification or sync failure is not a purchase requirement. Free accounts can save ten distinct profiles; temporary charts are not subject to this saved-profile quota.
+
+### New in preview.8
+
+- `query_user_profiles`: paginated `list`, exact-name `find` and exact-ID `get`. A single authorized profile returns saved fields and event dates/ages/tags. Event text requires separate `events:read` approval; MBTI and Jungian functions require the existing website natal-disclosure permission. Private notes and self-described gender are not returned. Chart tools can use an authorized profile ID directly.
+- `create_user_profile`: create only on explicit request and with existing permissions; verify birth details and timezone. Only `status:saved` proves persistence; verified free-quota rejection is distinct from other failures.
+- `update_user_profile`, `delete_user_profile`, `archive_user_profile`: independent write grants; existing authorizations do not silently expand. Update changes only the requested fields, deletion moves an active profile to the 30-day recoverable Trash, and archive copies an independent snapshot without moving the original or overwriting prior copies. Existing pack selection/listing needs all-profile scope and archive permission. Each proposed write requires the user’s own website review/approval, followed by checking its result using the original `request_id`.
+- `query_analysis_presets`: separate consent permits reading synced presets within the authorized profile scope, with verified active All Access entitlement. No edit or analysis run is implied.
+- `get_analysis_capabilities`: discover supported currently authorized analysis modes and parameters without reading profiles or computing results.
+- `query_registered_knowledge`: separate official-knowledge consent and website Agent access permit read-only access to rights-cleared original excerpts about the twelve zodiac signs in Chinese and English. This is not the complete website library; private knowledge cannot be read or edited.
+- `cast_liuyao`: guest coin casting with device randomness or explicit user-provided numbers. No account or birth data is required; it returns the mechanical hexagram and actual UTC casting time without saving automatically.
+
+### Retained preview.7 extensions
 
 - `run_event_analysis`: 17 Western and 18 Vedic predictive modes (35 in total, 28 added), including solar arc, planetary returns, custom returns and direct/converse secondary, tertiary and minor progressions. Evaluate actual saved event dates, not a range scan. Unknown dates or ambiguous periods are unavailable, not negative results.
 - `run_event_analysis` and `run_astro_search`: Ziwei moving auxiliary-star placements for ten stars, across decade/year/month layers; `ziweiCompound` combines two or three independent palace, convergence and moving-star conditions with AND in the same observed period. No day-layer moving-star placement.
@@ -106,15 +118,21 @@ Existing professional tools also include:
 - `get_bazi_profile_datapoints`: optional `at` adds annual, monthly and daily flow pillars and active DaYun; omitted `at` retains natal output.
 - `get_time_chart`: the native schema exposes `tech: "qimen"` only; supply longitude, IANA/UTC zone and the requested instant (or current time), without a birth record.
 
-**Release validation:** The phone authorization and durable private Linux credential-vault restart path were exercised in a test environment. The current package has independently checksummed assets, third-party notices and an SBOM. Check both release checksum files before installation. See the release notes for the precise package test results.
+**Release validation:** Historical preview.7 phone authorization and durable private Linux credential-vault restart tests remain preserved. See the preview.8 release notes for the exact package results. This release has four attachments (runtime archive, installer and their two checksum files), third-party notices and an SBOM.
+
+- Runtime archive SHA256: `028a2bd9e1d2b2d7bdffc4b5fc3e614006e05c0a636addce4bbff1269aa1d65c`
+- Installer SHA256: `25052776c698bc1466d84f2254ae72d7bb8cb701e4e3ff68004099a4dfbe89eb`
+- Skill SHA256 for this version: `2a52270fdfde3b2ceab0105b67e2b1c79c6bbd9260f36d5bb7730590f4538c81`
+
+If the matching versioned release assets are not yet available, do not install; never substitute a previous version’s checksums.
 
 ## Manual standalone installation
 
-For other documented stdio-compatible hosts, download the matching .tgz and `SHA256SUMS` from the release. A supported Node.js version with full ICU and matching timezone data must pass self-verification:
+For other documented stdio-compatible hosts, download the matching .tgz and `SHA256SUMS` from the release. Use the matching official Node.js 24.24.0 (full ICU 78.3 and tzdata 2026e) where possible; another runtime must pass actual self-verification:
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-npm install -g --ignore-scripts --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.7.tgz
+npm install -g --ignore-scripts --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.8.tgz
 deepdivination verify
 ```
 
@@ -131,4 +149,4 @@ Linux uses the original `deepdivination login` flow, Windows is guest-only. Do n
 
 [SKILL.md](skills/deepdivination/SKILL.md) contains tools, parameter examples, account recovery and consent rules. The Skill alone does not install or calculate anything. The actual tool catalog and schema are authoritative.
 
-Guest calculations run in the executing computer (the user’s device or an authorized AI cloud computer), not on DeepDivination’s website. Account authorization, cloud profile reads, entitlement checks and creation require network access; cloud AI may process conversation inputs and tool results. Supply an explicit IANA timezone or supported UTC offset. Restricted fixed-star/Paran references, modern I Ching commentary and Qi Men pattern data without redistribution clearance are excluded. Mechanical Qi Men charts remain available; analyses requiring omitted data are unsupported. Missing data is not zero matches. Interpretations are symbolic research and self-observation, not established scientific predictions or a basis for high-stakes decisions.
+Guest calculations run in the executing computer (the user’s device or an authorized AI cloud computer), not on DeepDivination’s website. Account authorization, cloud profile reads, entitlement checks and profile-management operations require network access; cloud AI may process conversation inputs and tool results. Supply an explicit IANA timezone or supported UTC offset. Restricted fixed-star/Paran references, modern I Ching commentary and Qi Men pattern data without redistribution clearance are excluded. Mechanical Qi Men charts remain available; analyses requiring omitted data are unsupported. Missing data is not zero matches. Interpretations are symbolic research and self-observation, not established scientific predictions or a basis for high-stakes decisions.
