@@ -10,11 +10,13 @@
 
 DeepDivination provides professional Chinese, Indian and Western astrology research tools. This repository is dedicated to its local stdio MCP and AI Skill.
 
-**[Get preview.11 (pre-release)](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.11)** · Local calculation, cloud-first account access, optional one-command installation on supported Mac Codex hosts.
+**[Get preview.12 (pre-release)](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.12)** · Local calculation, cloud-first account access, optional one-command installation on supported Mac Codex hosts.
 
-**Preview.11:** the preferred account connection is the official HTTPS account MCP at `https://www.deepdivination.com/account/mcp`. Use it only in a compatible client with its actual production endpoint available and your explicit account approval. Calculations still run on your own trusted Mac or authorized AI computer; the account connector never computes charts. Existing traditional Native account connection and offline guest charts remain independent.
+**Preview.12:** the preferred account connection is the official HTTPS account MCP at `https://www.deepdivination.com/account/mcp`. Use it only in a compatible client with its actual production endpoint available and your explicit account approval. Calculations still run on your own trusted Mac or authorized AI computer; the account connector never computes charts. Existing traditional Native account connection and offline guest charts remain independent.
 
-Previous releases: [preview.10](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.10) · [preview.9](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.9) · [preview.8](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.8) · [preview.7](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.7) · [preview.6](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.6) · [preview.5](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.5) · [preview.4](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.4). Their downloads and checksums remain unchanged.
+**Preview.12 is a test-site prerelease for the new account/site features.** The existing production connector remains on its previously verified contract. Test the new features only after explicitly authorizing the official test account connector at `https://test.deepdivination.com/account/mcp` and selecting `DD_NATIVE_ORIGIN=https://test.deepdivination.com`; no separate device authorization is required for cloud mode. The runtime is local. Never assume a local upgrade also upgrades a production service.
+
+Previous releases: [preview.11](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.11) · [preview.10](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.10) · [preview.9](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.9) · [preview.8](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.8) · [preview.7](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.7) · [preview.6](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.6) · [preview.5](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.5) · [preview.4](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.4). Their downloads and checksums remain unchanged.
 
 ## Use the repository link directly
 
@@ -62,9 +64,9 @@ You can begin with temporary birth inputs as a guest. Research across synced pro
 
 Ask your locally executing Codex AI:
 
-> Install DeepDivination local MCP preview.11 pre-release from its official GitHub release. Download the macOS installer and its checksum file, verify them, and ask for my approval before running the installer. Install the local engine, Skill and plugin together.
+> Install DeepDivination local MCP preview.12 pre-release from its official GitHub release. Download the macOS installer and its checksum file, verify them, and ask for my approval before running the installer. Install the local engine, Skill and plugin together.
 
-Alternatively, download `install-deepdivination-macos.command` and `INSTALLER-SHA256SUMS` from the [pre-release](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.11), then run this once in their download directory as your normal user:
+Alternatively, download `install-deepdivination-macos.command` and `INSTALLER-SHA256SUMS` from the [pre-release](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.12), then run this once in their download directory as your normal user:
 
 ```sh
 shasum -a 256 -c INSTALLER-SHA256SUMS && /bin/sh ./install-deepdivination-macos.command
@@ -103,11 +105,20 @@ For traditional Native mode on cloud computers or cloud browsers, keep the same 
 
 ## Available tools
 
-Preview.11 preserves **19 guest professional calculation tools** covering Vedic and Western astrology, Ba Zi, Zi Wei, Qi Men, Human Design and Liuyao. Explicit cloud mode lists **24 local tools** (19 offline calculations + four proof-required analyses + the independent `prepare_local_analysis` tool). Traditional default mode lists **27 tools** (19 guest calculations + seven account business tools + `connect_account`), up to **32** with verified separate permissions for three profile-management tools and two restricted libraries. The independent official account MCP exposes up to **9 remote account tools**: profile query/create/update/delete/archive, preset reads, official knowledge, analysis capabilities and per-task analysis authorization. Remote tools do not perform calculations. Discovery does not grant access or a paid entitlement. Forced offline `DD_NATIVE_GUEST=1` exposes only the 19 guest tools. Existing installations do not update automatically; historical preview.7 remains 24 normally discovered and 18 forced-guest tools. Check the running host’s actual catalog.
+Preview.12 preserves **19 guest professional calculation tools** covering Vedic and Western astrology, Ba Zi, Zi Wei, Qi Men, Human Design and Liuyao. Explicit cloud mode lists **24 local tools** (19 offline calculations + four proof-required analyses + the independent `prepare_local_analysis` tool). Traditional default mode lists **27 tools** (19 guest calculations + seven account business tools + `connect_account`), up to **32** with verified separate permissions for three profile-management tools and two restricted libraries. The independent official account MCP exposes up to **9 remote account tools**: profile query/create/update/delete/archive, preset reads, official knowledge, analysis capabilities and per-task analysis authorization. Remote tools do not perform calculations. Discovery does not grant access or a paid entitlement. Forced offline `DD_NATIVE_GUEST=1` exposes only the 19 guest tools. Existing installations do not update automatically; historical preview.7 remains 24 normally discovered and 18 forced-guest tools. Check the running host’s actual catalog.
 
 **Ordinary charts, including transits, returns and progressions, and guest Liuyao do not require purchase.** Local MCP natal analysis, single-profile analysis, event analysis and Astro Search (and traditional Native analysis capabilities and saved-preset reads) require an active All Access entitlement (the same eligibility as unlimited saved profiles). Temporary free website Agent or analysis access does not grant those local professional tools. All Access includes single-profile analysis; no second single-profile purchase is needed. The current one-month All Access plan is USD 7 / CNY 31, including the four analyses, expanded profile quota and Agent access, not model usage credits; see the [official Features and Pricing page](https://www.deepdivination.com/features/#pricing) for actual pricing. Only verified `payment_required` or `profile_limit_reached` results warrant the official pricing link returned by the tool. Login, consent, verification or sync failure is not a purchase requirement. Free accounts can save ten distinct profiles; temporary charts are not subject to this saved-profile quota.
 
-### New in preview.11
+### New in preview.12
+
+- Statistical grouping and joint distributions across the four existing analysis tools. For example, combine Vedic Moon-house (`groupBy:"House"`) and Ba Zi relationships (`groupBy:"Interaction"`) in the same natal analysis without restricting to one house. Use the actual schema for each analysis; retain distinct profile/event/entity denominators and score or interval semantics.
+- A large successful result can return `statisticsDelivery:"counts-first-v1"`, with numeric statistics and the exact original `resultRef`. Read more from the same analysis tool using `operation:"page"`, `view:"statistics"`, the returned path and offset/limit; fix a third axis with `slice:[{axis:2,key:"actual key"}]`. Omit `view` to read original members/witnesses. In cloud mode, continue with the same approved `request_id`, without repeating the computation. Do not infer missing cells are zero in a partial or overflowed result, or sum overlapping bins as distinct people. The underlying per-result limit remains 4 MiB.
+- Large `query_user_profiles` timeline details can carry `timeline_page`. Continue the same `operation:"get"` and exact `profile_id` using its `next_cursor` as `timeline_cursor`, until `complete:true`. Continuations require the same live authorized source, account and disclosure rights; grant or revision changes invalidate the cursor. Independent `events:read` still controls event descriptions. New account-side behavior requires the matching test service; old native packages get an explicit upgrade-required response rather than silently claiming a partial timeline is complete.
+- No new tool names, account scopes or entitlement changes; the official account connector still provides authorization and account data, not remote analysis.
+
+**Preview.12 local validation:** the reviewed public tgz passed independent rights/secret/manifest checks, offline installation and file verification, all 19 guest tools, exact 282-synthetic-profile three-axis numeric slices against original cell membership in the real SDK bridge over both origin shapes and cloud/traditional modes, and revocation/restart denial. The exact Mac installer passed 12 isolated-host checks including clean/repeat install, rollback, configuration preservation and an upgrade from a reviewed previous package. These are local and synthetic checks, not proof of production rollout, cross-VM persistence or live access to any user account.
+
+### Previous preview.11 (unchanged release)
 
 - Cloud-first account routing, a dedicated local challenge tool and 24-tool cloud directory; no local credential vault or duplicate cloud profile lookup is used in cloud mode. The default traditional directory and forced offline guest mode are preserved.
 - The independent production account connector supports up to nine account tools, with live scope, synchronization, entitlement and separate write-review checks.
@@ -150,7 +161,7 @@ Existing professional tools also include:
 - `get_bazi_profile_datapoints`: optional `at` adds annual, monthly and daily flow pillars and active DaYun; omitted `at` retains natal output.
 - `get_time_chart`: the native schema exposes `tech: "qimen"` only; supply longitude, IANA/UTC zone and the requested instant (or current time), without a birth record.
 
-**Preview.11 validation:** the actual installed package passed offline integrity checks, three catalog/initialize modes (27 traditional, 24 cloud, 19 guest), signed synthetic bridge execution and pagination, revocation/restart rejection, and 21-second delayed proof delivery; actual isolated macOS installer migrations preserve explicit cloud/native modes and reject unknown settings. Production connector use depends on its live official endpoint and actual approval. No universal third-party host or cross-VM guarantee is made. Previous release assets and validation records are unchanged. This pre-release has four attachments (runtime archive, installer and their two checksum files); third-party notices and an SBOM are included in the runtime archive.
+**Preview.11 validation:** the actual installed package passed offline integrity checks, three catalog/initialize modes (27 traditional, 24 cloud, 19 guest), signed synthetic bridge execution and pagination, revocation/restart rejection, and 21-second delayed proof delivery; actual isolated macOS installer migrations preserve explicit cloud/native modes and reject unknown settings. Production connector use depends on its live official endpoint and actual approval. No universal third-party host or cross-VM guarantee is made. Previous release assets and validation records are unchanged. That pre-release had four attachments (runtime archive, installer and their two checksum files); third-party notices and an SBOM are included in the runtime archive.
 
 - Runtime archive SHA256: `6e46648d084daf30377360455ac70e9f280bc08aeac1f5ccb0f22a740a253e38`
 - Installer SHA256: `b2d8c86b116788ca339a2f925db89530bb4839a1a28657c6f9d286323b66e9f1`
@@ -164,7 +175,7 @@ For other documented stdio-compatible hosts, download the matching .tgz and `SHA
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-npm install -g --ignore-scripts --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.11.tgz
+npm install -g --ignore-scripts --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.12.tgz
 deepdivination verify
 ```
 
