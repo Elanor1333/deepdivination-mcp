@@ -10,13 +10,23 @@
 
 DeepDivination 是中占、印占与西占的术数研究工具。本仓库只提供可在用户电脑或 AI 自己获准使用的云电脑上运行的 stdio MCP 和 AI Skill。
 
-**[获取 preview.14 预发布版](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.14)** · 本机计算、优先官网账号连接、Mac 桌面宿主一次安装。
+**[获取 preview.15 预发布版](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.15)** · 本机计算、优先官网账号连接、Mac 桌面宿主一次安装。
 
-**preview.14：** 优先使用独立官网账号连接器 `https://www.deepdivination.com/account/mcp`，在兼容客户端实际发现正式站入口且本人明确授权后使用。计算仍在本机或获准使用的 AI 云电脑完成，官网账号连接器不代算。原传统 Native 账号授权与离线游客排盘独立保留。
+**preview.15：** 优先使用独立官网账号连接器 `https://www.deepdivination.com/account/mcp`，在兼容客户端实际发现正式站入口且本人明确授权后使用。计算仍在本机或获准使用的 AI 云电脑完成，官网账号连接器不代算。原传统 Native 账号授权与离线游客排盘独立保留。
 
-**preview.14 新增账号/网站功能仅面向获准的测试站预发布。** 正式站连接仍沿用此前验收的契约。测试新增功能时，需明确授权官网测试账号连接器 `https://test.deepdivination.com/account/mcp`，并设置 `DD_NATIVE_ORIGIN=https://test.deepdivination.com`；云模式不需要独立设备验证码授权。本机仍负责计算。不能因更新本地包而推定正式站服务已升级。
+**preview.15 新增账号/网站功能仅面向获准的测试站预发布。** 正式站连接仍沿用此前验收的契约。测试新增功能时，需明确授权官网测试账号连接器 `https://test.deepdivination.com/account/mcp`，并设置 `DD_NATIVE_ORIGIN=https://test.deepdivination.com`；云模式不需要独立设备验证码授权。本机仍负责计算。不能因更新本地包而推定正式站服务已升级。
 
-历史发行：[preview.13](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.13) · [preview.12](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.12) · [preview.11](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.11) · [preview.10](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.10) · [preview.9](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.9) · [preview.8](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.8) · [preview.7](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.7) · [preview.6](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.6) · [preview.5](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.5) · [preview.4](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.4)。原下载文件和校验值保持不变。
+历史发行：[preview.14](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.14) · [preview.13](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.13) · [preview.12](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.12) · [preview.11](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.11) · [preview.10](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.10) · [preview.9](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.9) · [preview.8](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.8) · [preview.7](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.7) · [preview.6](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.6) · [preview.5](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.5) · [preview.4](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.4)。原下载文件和校验值保持不变。
+
+## 批量逐人评分（preview.15 新功能）
+
+同一套完整评分条件给多人分别评分，准备与执行均支持最多60条。调用同一个 `run_single_profile_analysis`：使用 `version: "uap/1"`、`operation: "execute"`、`analysisKind: "score"`、原有评分模式 `scoringMode` 及 `batch.source`（全部、分组、明确授权档案ID或临时出生资料），不填写 `profileId` 或 `logic`。同一原生算法逐人、逐计分目标独立计算，不逐档读取出生资料、重复授权或拆分规则拼分。
+
+```json
+{"version":"uap/1","operation":"execute","analysisKind":"score","scoringMode":"planet","batch":{"source":{"kind":"group","group":"B"}},"conditions":[{"ref":"moon7","tech":"vedic","point":"Moon","house":"7","placementScore":{"match":1,"miss":0}}]}
+```
+
+准备仅验证未绑定的配置，不计算、不保存；分布仍为单人并可用 AND/OR。一次官网桥接授权与执行，运行时用同一工具的 status，结果按原 request_id / resultRef 读取数值及必要详情。未观察不是零分，复杂任务仍受独立预算限制；默认全部、分组不纳入历史档案包副本。原权限与权益不变，旧版运行时或账号连接器以实际发现的参数为准。详见 [SKILL.md](skills/deepdivination/SKILL.md)。
 
 ## 直接使用仓库链接
 
@@ -64,9 +74,9 @@ DeepDivination 是中占、印占与西占的术数研究工具。本仓库只�
 
 在本机执行的 Codex 会话中对 AI 说：
 
-> 帮我从 DeepDivination 官方 GitHub 发行页安装 preview.14 预发布版本机 MCP。下载 macOS 安装器和校验文件，确认校验通过后向我请求批准，一次安装计算引擎、Skill 和插件注册。
+> 帮我从 DeepDivination 官方 GitHub 发行页安装 preview.15 预发布版本机 MCP。下载 macOS 安装器和校验文件，确认校验通过后向我请求批准，一次安装计算引擎、Skill 和插件注册。
 
-也可以从[预发布发行页](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.14)下载 `install-deepdivination-macos.command` 和 `INSTALLER-SHA256SUMS`，在存放这两个文件的目录以普通用户运行一次：
+也可以从[预发布发行页](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.15)下载 `install-deepdivination-macos.command` 和 `INSTALLER-SHA256SUMS`，在存放这两个文件的目录以普通用户运行一次：
 
 ```sh
 shasum -a 256 -c INSTALLER-SHA256SUMS && /bin/sh ./install-deepdivination-macos.command
@@ -105,19 +115,19 @@ macOS 钥匙串或 Linux Secret Service 可以安全持久化凭据；个人隔�
 
 ## 可以使用的工具
 
-Preview.14 游客模式提供 **19 个专业计算工具**，覆盖印占、西占、八字、紫微、奇门、人类图与六爻。显式云模式提供 **24 项本地工具**（19 项离线计算、四大需证明的分析与独立 `prepare_local_analysis`）。默认传统模式初始发现 **27 个工具**（19 个游客计算、7 个账号业务、1 个 `connect_account`）；独立授权后最多 **32 个**。独立官网账号连接器在兼容服务并独立取得模块读取授权时另有最多 **10 项账号工具**（无该授权则最多9项）：查询、新建、编辑、回收站、归档、预设、官方知识、分析能力、本地分析授权及注册模块，不执行排盘或分析。目录可见不表示已授权或已购买；显式 `DD_NATIVE_GUEST=1` 完全离线，只提供 19 个计算工具。已安装的旧版本不会自动更新，历史 preview.7 仍是普通 24 项、游客 18 项；以宿主实际发现的工具为准。
+Preview.15 游客模式提供 **19 个专业计算工具**，覆盖印占、西占、八字、紫微、奇门、人类图与六爻。显式云模式提供 **24 项本地工具**（19 项离线计算、四大需证明的分析与独立 `prepare_local_analysis`）。默认传统模式初始发现 **27 个工具**（19 个游客计算、7 个账号业务、1 个 `connect_account`）；独立授权后最多 **32 个**。独立官网账号连接器在兼容服务并独立取得模块读取授权时另有最多 **10 项账号工具**（无该授权则最多9项）：查询、新建、编辑、回收站、归档、预设、官方知识、分析能力、本地分析授权及注册模块，不执行排盘或分析。目录可见不表示已授权或已购买；显式 `DD_NATIVE_GUEST=1` 完全离线，只提供 19 个计算工具。已安装的旧版本不会自动更新，历史 preview.7 仍是普通 24 项、游客 18 项；以宿主实际发现的工具为准。
 
 **普通排盘（含行运、返照及推进）和游客六爻不需要购买。** 本机 MCP 的本命分析、单档分析、事件分析、星象检索（以及传统 Native 的分析能力查询和预设读取）均须有效全功能权益（与不限档案保存数量资格一致），网站智能体或分析限时免费不等于本机专业分析权限；全功能权益已包含单档分析，无需另购。当前一月全功能 $7／¥31，含四大分析、档案额度扩展及智能体使用权限，不含模型调用额度，以[官网功能及定价介绍](https://www.deepdivination.com/features/#pricing)为准。仅在实际返回 `payment_required` 或 `profile_limit_reached` 时，才使用回执给出的官方定价链接；登录、授权、核验或同步失败并非购买要求。免费账号可保存十份不同身份的档案，临时排盘不受此限制。
 
 [preview.12 历史发行](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.12) 保持不变。
 
-### preview.14 新增：注册模块
+### 注册模块（preview.14 已引入）
 
 官方连接器实际声明 `query_registered_modules` 且用户独立同意 `modules:read` 后，先使用 `operation: list` 获取全部可见模块的精简目录（ID、名称、简介、版号，不含正文），由智能体根据用户任务自行选择；再用 `operation: get`、准确 `module_id` 及目录所得 `version` 阅读选定方法。版本不符时重新列目录再选，不猜 ID、不逐篇获取全部正文；没有合适模块则不用。
 
 模块可提供小说大纲、命盘研究、沟通准备等方法；它不是新工具，不证明事实，也不产生权限、付费权益或人类确认。比如阅读通话准备模块不能直接拨号，仍必须有独立获准的实际通话工具及必要的用户确认。不要把私有方法转交其他服务。旧授权不会自动扩展，缺少模块权限不是付费错误，也不应重新发起设备验证码授权。传统本机直连与游客不提供此模块读取入口，云模式本机运行包也不重复声明账号工具。新模块发布后可直接查询，无需重新安装。
 
-本次新增账号能力仅面向已授权的测试站；正式站连接器仍维持原版本，以实际发现的工具和用户授权为准。
+需账号连接器独立支持该能力；正式服务对应版本验收前，只在明确已授权的测试站使用，以实际发现的工具及用户授权为准。
 
 ### preview.13（历史发行不变）：批量星象检索
 
@@ -193,7 +203,7 @@ Preview.14 游客模式提供 **19 个专业计算工具**，覆盖印占、西�
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-npm install -g --ignore-scripts --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.14.tgz
+npm install -g --ignore-scripts --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.15.tgz
 deepdivination verify
 ```
 
