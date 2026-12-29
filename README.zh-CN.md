@@ -112,7 +112,7 @@ Preview.12 游客模式提供 **19 个专业计算工具**，覆盖印占、西�
 ### preview.12 新增
 
 - 四大分析原工具支持统计分组与多维联合结果。例如本命分析可在同一次调用中使用印占月亮宫位（`groupBy:"House"`）与八字关系（`groupBy:"Interaction"`），不指定某一宫位筛选。各分析使用实际声明的参数，区分命盘人数、事件数、去重实体、评分及时间区间。
-- 大型成功结果可返回 `statisticsDelivery:"counts-first-v1"`、数值统计和原 `resultRef`。同一分析工具使用 `operation:"page"`、`view:"statistics"`、返回的路径和 offset/limit 续页；固定第三维可传 `slice:[{axis:2,key:"实际维度键"}]`。不传 `view` 读取原成员及见证。云模式续用同一已授权的 `request_id`，不重复计算。部分覆盖或组合溢出时缺失格不是零，重叠分类不能简单相加当作去重人数。完整结果单次硬上限仍为 4 MiB。
+- 大型成功结果可返回 `statisticsDelivery:"counts-first-v1"`、数值统计和原 `resultRef`。仅需人数、数值、分布、矩阵或数值CSV时，优先使用首包已有统计，足够就不分页。缺数值且实际 schema 支持 `view:"statistics"` 时，必须优先走该视图；同一分析工具使用 `operation:"page"`、同一 `resultRef`、原 readPath 作为 path，schema 允许时取 `limit=256`，按 nextOffset 续页；仅在需要时使用实际 `slice:[{axis:2,key:"实际维度键"}]`。不要读取 `profileIds`、成员名单或原始证据来求数值；只有用户明确要求某格成员或见证时才读该格原始详情。只有确认实际 schema 未声明数值分页时才使用兼容原始页，不因超时或错误回退，不重新计算。云模式仍用同一已授权 request_id。部分覆盖或溢出时缺失格不是零，重叠分类不能相加当作去重人数，完整结果 4 MiB 上限不变。本次仅更新仓库使用说明，已发布 preview.12 运行包和安装器不变，已有安装不会自动更新。
 - `query_user_profiles` 的大档案时间线可返回 `timeline_page`。使用同一 `operation:"get"`、精确 `profile_id` 和 `next_cursor`（填作 `timeline_cursor`）继续，直到 `complete:true`。续页持续验证原账号、档案和披露权限；授权或档案版本变更使游标失效。事件正文仍独立受 `events:read` 控制。账号端新增行为需要对应测试服务；旧版 Native 在需要分页时会明确提示升级，不会把不完整时间线冒充完整结果。
 - 无新增工具名、账号授权范围或权益变更；官网账号连接器依旧只提供授权及账号数据，不代算。
 
