@@ -10,13 +10,13 @@
 
 DeepDivination provides professional Chinese, Indian and Western astrology research tools. This repository is dedicated to its local stdio MCP and AI Skill.
 
-**[Get preview.13 (pre-release)](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.13)** · Local calculation, cloud-first account access, optional one-command installation on supported Mac Codex hosts.
+**[Get preview.14 (pre-release)](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.14)** · Local calculation, cloud-first account access, optional one-command installation on supported Mac Codex hosts.
 
-**Preview.13:** the preferred account connection is the official HTTPS account MCP at `https://www.deepdivination.com/account/mcp`. Use it only in a compatible client with its actual production endpoint available and your explicit account approval. Calculations still run on your own trusted Mac or authorized AI computer; the account connector never computes charts. Existing traditional Native account connection and offline guest charts remain independent.
+**Preview.14:** the preferred account connection is the official HTTPS account MCP at `https://www.deepdivination.com/account/mcp`. Use it only in a compatible client with its actual production endpoint available and your explicit account approval. Calculations still run on your own trusted Mac or authorized AI computer; the account connector never computes charts. Existing traditional Native account connection and offline guest charts remain independent.
 
-**Preview.13 is a test-site prerelease for the new account/site features.** The existing production connector remains on its previously verified contract. Test the new features only after explicitly authorizing the official test account connector at `https://test.deepdivination.com/account/mcp` and selecting `DD_NATIVE_ORIGIN=https://test.deepdivination.com`; no separate device authorization is required for cloud mode. The runtime is local. Never assume a local upgrade also upgrades a production service.
+**Preview.14 is a test-site prerelease for the new account/site features.** The existing production connector remains on its previously verified contract. Test the new features only after explicitly authorizing the official test account connector at `https://test.deepdivination.com/account/mcp` and selecting `DD_NATIVE_ORIGIN=https://test.deepdivination.com`; no separate device authorization is required for cloud mode. The runtime is local. Never assume a local upgrade also upgrades a production service.
 
-Previous releases: [preview.12](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.12) · [preview.11](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.11) · [preview.10](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.10) · [preview.9](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.9) · [preview.8](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.8) · [preview.7](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.7) · [preview.6](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.6) · [preview.5](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.5) · [preview.4](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.4). Their downloads and checksums remain unchanged.
+Previous releases: [preview.13](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.13) · [preview.12](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.12) · [preview.11](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.11) · [preview.10](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.10) · [preview.9](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.9) · [preview.8](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.8) · [preview.7](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.7) · [preview.6](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.6) · [preview.5](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.5) · [preview.4](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.4). Their downloads and checksums remain unchanged.
 
 ## Use the repository link directly
 
@@ -64,9 +64,9 @@ You can begin with temporary birth inputs as a guest. Research across synced pro
 
 Ask your locally executing Codex AI:
 
-> Install DeepDivination local MCP preview.13 pre-release from its official GitHub release. Download the macOS installer and its checksum file, verify them, and ask for my approval before running the installer. Install the local engine, Skill and plugin together.
+> Install DeepDivination local MCP preview.14 pre-release from its official GitHub release. Download the macOS installer and its checksum file, verify them, and ask for my approval before running the installer. Install the local engine, Skill and plugin together.
 
-Alternatively, download `install-deepdivination-macos.command` and `INSTALLER-SHA256SUMS` from the [pre-release](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.13), then run this once in their download directory as your normal user:
+Alternatively, download `install-deepdivination-macos.command` and `INSTALLER-SHA256SUMS` from the [pre-release](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.14), then run this once in their download directory as your normal user:
 
 ```sh
 shasum -a 256 -c INSTALLER-SHA256SUMS && /bin/sh ./install-deepdivination-macos.command
@@ -80,7 +80,7 @@ Verified on Apple Silicon Mac with Codex CLI 0.175.0 and the ChatGPT desktop loc
 
 ## Connect your account: cloud first
 
-1. In a client that supports remote MCP with OAuth, add the official account connector: `https://www.deepdivination.com/account/mcp`. Verify the actual connector and authorize your own ordinary website account in its browser confirmation page. All current and future synced profiles are the disclosed read scope; event text, saved presets, official knowledge, new profiles, edits, Trash, archive copies and local-analysis delegation require their own optional consent as applicable. Existing permissions do not silently expand.
+1. In a client that supports remote MCP with OAuth, add the official account connector: `https://www.deepdivination.com/account/mcp`. Verify the actual connector and authorize your own ordinary website account in its browser confirmation page. All current and future synced profiles are the disclosed read scope; event text, saved presets, official knowledge, new profiles, edits, Trash, archive copies and local-analysis delegation, and registered-module reading (when offered) require their own optional consent as applicable. Existing permissions do not silently expand.
 2. On your authorized AI computer, explicitly set the registered local MCP's environment to `DD_NATIVE_ACCOUNT_MODE=cloud` and restart that host. The command remains `deepdivination mcp`. For example:
 
 ```json
@@ -105,11 +105,19 @@ For traditional Native mode on cloud computers or cloud browsers, keep the same 
 
 ## Available tools
 
-Preview.13 preserves **19 guest professional calculation tools** covering Vedic and Western astrology, Ba Zi, Zi Wei, Qi Men, Human Design and Liuyao. Explicit cloud mode lists **24 local tools** (19 offline calculations + four proof-required analyses + the independent `prepare_local_analysis` tool). Traditional default mode lists **27 tools** (19 guest calculations + seven account business tools + `connect_account`), up to **32** with verified separate permissions for three profile-management tools and two restricted libraries. The independent official account MCP exposes up to **9 remote account tools**: profile query/create/update/delete/archive, preset reads, official knowledge, analysis capabilities and per-task analysis authorization. Remote tools do not perform calculations. Discovery does not grant access or a paid entitlement. Forced offline `DD_NATIVE_GUEST=1` exposes only the 19 guest tools. Existing installations do not update automatically; historical preview.7 remains 24 normally discovered and 18 forced-guest tools. Check the running host’s actual catalog.
+Preview.14 preserves **19 guest professional calculation tools** covering Vedic and Western astrology, Ba Zi, Zi Wei, Qi Men, Human Design and Liuyao. Explicit cloud mode lists **24 local tools** (19 offline calculations + four proof-required analyses + the independent `prepare_local_analysis` tool). Traditional default mode lists **27 tools** (19 guest calculations + seven account business tools + `connect_account`), up to **32** with verified separate permissions for three profile-management tools and two restricted libraries. The independent official account MCP exposes up to **10 remote account tools** on a compatible server with the separately approved module scope (9 without it): profile query/create/update/delete/archive, preset reads, official knowledge, analysis capabilities, per-task analysis authorization, and registered modules. Remote tools do not perform calculations. Discovery does not grant access or a paid entitlement. Forced offline `DD_NATIVE_GUEST=1` exposes only the 19 guest tools. Existing installations do not update automatically; historical preview.7 remains 24 normally discovered and 18 forced-guest tools. Check the running host’s actual catalog.
 
 **Ordinary charts, including transits, returns and progressions, and guest Liuyao do not require purchase.** Local MCP natal analysis, single-profile analysis, event analysis and Astro Search (and traditional Native analysis capabilities and saved-preset reads) require an active All Access entitlement (the same eligibility as unlimited saved profiles). Temporary free website Agent or analysis access does not grant those local professional tools. All Access includes single-profile analysis; no second single-profile purchase is needed. The current one-month All Access plan is USD 7 / CNY 31, including the four analyses, expanded profile quota and Agent access, not model usage credits; see the [official Features and Pricing page](https://www.deepdivination.com/features/#pricing) for actual pricing. Only verified `payment_required` or `profile_limit_reached` results warrant the official pricing link returned by the tool. Login, consent, verification or sync failure is not a purchase requirement. Free accounts can save ten distinct profiles; temporary charts are not subject to this saved-profile quota.
 
-### New in preview.13: cohort Astro Search
+### New in preview.14: registered modules
+
+With an explicitly approved `modules:read` grant and a compatible account connector advertising `query_registered_modules`, use `operation: list` to see the whole permitted directory (ID, name, description, revision; no bodies). Choose the method yourself for the requested task, then `operation: get` with its exact `module_id` and listed `version`. If the version changed, list again and reselect. Do not guess identifiers or fetch every method. If nothing matches, use no module.
+
+Modules provide methods, such as drafting a novel outline, studying natal charts, or preparing a conversation. They are not new executable tools, facts, a grant of permission, or authorization to bypass confirmation. For example, a call-preparation method cannot place an actual call. Use only the client's separately authorized tools, and never send private methods to another service. Old grants do not automatically gain the new scope; lack of module access is not a payment error or a reason to start device-code login. Traditional Native and guest modes do not provide this module reader; the cloud-mode local runtime does not duplicate the connector tool. Newly published modules can be discovered without reinstalling.
+
+This new connector capability is for the explicitly authorized test site. The production connector has not been upgraded in this prerelease. Actual tool discovery and permissions remain authoritative.
+
+### Preview.13 (unchanged historical release): cohort Astro Search
 
 - Run one supported search for a selected active cohort (`all`, A–E `group`, exact `profiles` IDs) or user-supplied temporary birth records. Temporary rows are never saved or charged against the profile quota. Archived copies are excluded by default; explicitly authorized snapshot IDs may be selected.
 - Use the actual discovered `run_astro_search` schema: `version:"uap/1"`, `operation:"execute"`, `batch:{source:{kind:"group",group:"B"},range:{kind:"age",from:25,to:65},axes:["age"]}`, and `conditions:[{ref:"jupiter",tech:"vedic",mode:"vedic_annual_tp",point:"Jupiter",groupBy:"House"}]` with `logic:"AND"`. Do not separately loop people, years or houses. Calendar-year or actual civil-age periods, pooled and cross-classified counts, and existing AND/OR conditions use the professional engine. See the Skill for the complete contract.
@@ -183,7 +191,7 @@ For other documented stdio-compatible hosts, download the matching .tgz and `SHA
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-npm install -g --ignore-scripts --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.13.tgz
+npm install -g --ignore-scripts --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.14.tgz
 deepdivination verify
 ```
 
