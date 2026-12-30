@@ -12,9 +12,13 @@ DeepDivination 是中占、印占与西占的术数研究工具。本仓库只�
 
 **[获取 preview.15 预发布版](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.15)** · 本机计算、优先官网账号连接、Mac 桌面宿主一次安装。
 
+**安装与升级先查官方来源。** 从[官方仓库](https://github.com/Elanor1333/deepdivination-mcp)和[全部发行](https://github.com/Elanor1333/deepdivination-mcp/releases)尊重用户明确指定的版本，否则按版本选择最新适用、已发布的非草稿发行（包含预发布）；本说明对应已发布的 [preview.15](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.15)。`/releases/latest` 返回 404 不代表没有可用发行。核对同版 `SHA256SUMS`（macOS 安装器使用同版 `INSTALLER-SHA256SUMS`），不得沿用旧校验值。已安装版本不会自动升级，升级时先看官方仓库当前说明；普通排盘优先使用已经注册且兼容的工具。
+
+**运行环境的两个门槛。** preview.15 要求 Node `>=22.13`，并在 MCP 启动时要求 IANA 时区数据恰为 `2026e`。执行 `node -v`、`node -p process.versions.icu`、`node -p process.versions.tz` 诊断，不能仅因 Node 22 就判定不兼容。`deepdivination verify` 校验包及依赖的完整性，不代表运行时能启动。已验收官方 Node 24.24.0（ICU 78.3、时区数据 2026e）；确有必要且环境允许时，从 https://nodejs.org/dist/v24.24.0/ 取得与系统和架构匹配的归档及 `SHASUMS256.txt`，校验归档 SHA-256 和解压后版本，只在私有任务目录使用该绝对路径，不强制全局安装、不提权、不改信任策略。使用同一已验证的 Node 启动真实游客 MCP，经 stdio 执行 `initialize`、`tools/list` 并以 `tools/call` 完成合成游客排盘（例如 `time_zone: "+00:00"`），才确认可以使用。若无法访问 GitHub、npm、Node 官方来源或执行子进程，指出实际缺口；获准时可用原始官方归档及匹配校验文件的授权文件传输。不绕过限制，不编造命盘。
+
 **preview.15：** 优先使用独立官网账号连接器 `https://www.deepdivination.com/account/mcp`，在兼容客户端实际发现正式站入口且本人明确授权后使用。计算仍在本机或获准使用的 AI 云电脑完成，官网账号连接器不代算。原传统 Native 账号授权与离线游客排盘独立保留。
 
-**preview.15 新增账号/网站功能仅面向获准的测试站预发布。** 正式站连接仍沿用此前验收的契约。测试新增功能时，需明确授权官网测试账号连接器 `https://test.deepdivination.com/account/mcp`，并设置 `DD_NATIVE_ORIGIN=https://test.deepdivination.com`；云模式不需要独立设备验证码授权。本机仍负责计算。不能因更新本地包而推定正式站服务已升级。
+**站点兼容性需独立确认。** 新增账号/网站功能在对应正式服务独立升级并验收前视为测试站预发布。仅在明确获准时使用官网测试账号连接器 `https://test.deepdivination.com/account/mcp`、同源的 `DD_NATIVE_ORIGIN=https://test.deepdivination.com`；云模式不需要独立设备授权。不能因升级本地包推定正式站已升级。
 
 历史发行：[preview.14](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.14) · [preview.13](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.13) · [preview.12](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.12) · [preview.11](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.11) · [preview.10](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.10) · [preview.9](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.9) · [preview.8](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.8) · [preview.7](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.7) · [preview.6](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.6) · [preview.5](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.5) · [preview.4](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.4)。原下载文件和校验值保持不变。
 
@@ -199,7 +203,15 @@ Preview.15 游客模式提供 **19 个专业计算工具**，覆盖印占、西�
 
 ## 独立手动安装
 
-如果使用其它支持本机 stdio 的客户端，从发行页取得对应版本 .tgz 和 `SHA256SUMS`。建议使用与发行包匹配的官方 Node.js 24.24.0（完整 ICU 78.3、tzdata 2026e）；其他运行环境须先通过实际自检：
+其他支持 stdio 的客户端先满足上述两个运行环境要求，下载所选官方版本的同版 .tgz 与 `SHA256SUMS`。一次性游客任务使用私有任务目录、临时 HOME/缓存，并确保已验证 Node 在 PATH 中；不全局安装或注册：
+
+```sh
+shasum -a 256 -c SHA256SUMS
+npm install --prefix ./runtime --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.15.tgz
+DD_NATIVE_GUEST=1 ./runtime/node_modules/.bin/deepdivination verify
+```
+
+随后按 [Skill 的真实游客 MCP 握手和排盘检验](skills/deepdivination/SKILL.md#task-scoped-guest-recipe-for-maclinux-or-an-approved-cloud-computer)执行。仅在用户明确要求长期安装且宿主允许时，采用：
 
 ```sh
 shasum -a 256 -c SHA256SUMS

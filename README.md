@@ -12,9 +12,13 @@ DeepDivination provides professional Chinese, Indian and Western astrology resea
 
 **[Get preview.15 (pre-release)](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.15)** · Local calculation, cloud-first account access, optional one-command installation on supported Mac Codex hosts.
 
+**Install/upgrade discovery.** Start at the [official repository](https://github.com/Elanor1333/deepdivination-mcp) and [Releases](https://github.com/Elanor1333/deepdivination-mcp/releases). Honor an explicit version pin; otherwise select the latest compatible published, non-draft release by version, including prereleases; the current documented release is [preview.15](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.15). A `/releases/latest` 404 does not mean there is no release. Verify matching `SHA256SUMS` (and `INSTALLER-SHA256SUMS` for the Mac installer). Do not use old digests. Existing installations do not update automatically: consult the current repository Skill when upgrading. Use compatible already registered tools first for ordinary calculations.
+
+**Two runtime gates.** preview.15 requires Node `>=22.13` and, at MCP startup, exact IANA tzdata `2026e`. Check `node -v`, `node -p process.versions.icu`, `node -p process.versions.tz`. Node 22 is not inherently incompatible. `deepdivination verify` checks file/dependency integrity, not runtime startup. The tested Node 24.24.0 has ICU 78.3 and tzdata 2026e. If needed and permitted, obtain the exact OS/architecture binary and `SHASUMS256.txt` from https://nodejs.org/dist/v24.24.0/, verify the archive SHA-256 and the extracted binary's versions, then use that binary in a private task-local directory; no global install, sudo, trust-policy changes or unapproved download. For an existing suitable runtime, skip that step. Use the same verified binary to launch the actual guest MCP, perform `initialize` then `tools/list` via stdio, and verify a synthetic guest chart with `time_zone: "+00:00"` via `tools/call` before treating the runtime as ready. If the host cannot access GitHub/npm/Node or run a child process, identify the specific missing input/permission; with authorized file transfer use original official archives and matching checksums/integrity, never bypass policy or invent a chart.
+
 **Preview.15:** the preferred account connection is the official HTTPS account MCP at `https://www.deepdivination.com/account/mcp`. Use it only in a compatible client with its actual production endpoint available and your explicit account approval. Calculations still run on your own trusted Mac or authorized AI computer; the account connector never computes charts. Existing traditional Native account connection and offline guest charts remain independent.
 
-**Preview.15 is a test-site prerelease for the new account/site features.** The existing production connector remains on its previously verified contract. Test the new features only after explicitly authorizing the official test account connector at `https://test.deepdivination.com/account/mcp` and selecting `DD_NATIVE_ORIGIN=https://test.deepdivination.com`; no separate device authorization is required for cloud mode. The runtime is local. Never assume a local upgrade also upgrades a production service.
+**Site compatibility is independent.** Treat new account/site features as a test-site prerelease until the corresponding production service is independently upgraded and verified. Test only with explicitly authorized test connector `https://test.deepdivination.com/account/mcp` and matching `DD_NATIVE_ORIGIN=https://test.deepdivination.com`; no separate device authorization for cloud mode. Never assume a local upgrade upgrades a production service.
 
 Previous releases: [preview.14](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.14) · [preview.13](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.13) · [preview.12](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.12) · [preview.11](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.11) · [preview.10](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.10) · [preview.9](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.9) · [preview.8](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.8) · [preview.7](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.7) · [preview.6](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.6) · [preview.5](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.5) · [preview.4](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.4). Their downloads and checksums remain unchanged.
 
@@ -197,7 +201,15 @@ If the matching versioned release assets are not yet available, do not install; 
 
 ## Manual standalone installation
 
-For other documented stdio-compatible hosts, download the matching .tgz and `SHA256SUMS` from the release. Use the matching official Node.js 24.24.0 (full ICU 78.3 and tzdata 2026e) where possible; another runtime must pass actual self-verification:
+For other stdio-compatible hosts, satisfy both runtime gates above and download the chosen official version's matching .tgz and `SHA256SUMS`. For a one-off guest task, use a private task directory and temporary HOME/cache with the compatible verified Node on PATH; no global install or registration:
+
+```sh
+shasum -a 256 -c SHA256SUMS
+npm install --prefix ./runtime --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.15.tgz
+DD_NATIVE_GUEST=1 ./runtime/node_modules/.bin/deepdivination verify
+```
+
+Follow the [Skill's actual guest stdio handshake and chart test](skills/deepdivination/SKILL.md#task-scoped-guest-recipe-for-maclinux-or-an-approved-cloud-computer). Only for explicitly requested persistent installation with host permission, use:
 
 ```sh
 shasum -a 256 -c SHA256SUMS
