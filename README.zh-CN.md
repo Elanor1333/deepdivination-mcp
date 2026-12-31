@@ -10,15 +10,30 @@
 
 DeepDivination 是中占、印占与西占的术数研究工具。本仓库只提供可在用户电脑或 AI 自己获准使用的云电脑上运行的 stdio MCP 和 AI Skill。
 
-**[获取 preview.15 预发布版](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.15)** · 本机计算、优先官网账号连接、Mac 桌面宿主一次安装。
+**[获取 preview.16 预发布版](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.16)** · 本机计算、优先官网账号连接、Mac 桌面宿主一次安装。
 
-**安装与升级先查官方来源。** 从[官方仓库](https://github.com/Elanor1333/deepdivination-mcp)和[全部发行](https://github.com/Elanor1333/deepdivination-mcp/releases)尊重用户明确指定且仍可获取的版本；指定版本不可取得时先说明并得到用户同意再更换，否则按版本选择最新适用、已发布的非草稿发行（包含预发布）；本说明对应已发布的 [preview.15](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.15)。`/releases/latest` 返回 404 不代表没有可用发行。核对同版 `SHA256SUMS`（macOS 安装器使用同版 `INSTALLER-SHA256SUMS`），不得沿用旧校验值。已安装版本不会自动升级，升级时先看官方仓库当前说明；普通排盘优先使用已经注册且兼容的工具。
+**安装与升级先查官方来源。** 从[官方仓库](https://github.com/Elanor1333/deepdivination-mcp)和[全部发行](https://github.com/Elanor1333/deepdivination-mcp/releases)尊重用户明确指定且仍可获取的版本；指定版本不可取得时先说明并得到用户同意再更换，否则按版本选择最新适用、已发布的非草稿发行（包含预发布）；本说明对应已发布的 [preview.16](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.16)。`/releases/latest` 返回 404 不代表没有可用发行。核对同版 `SHA256SUMS`（macOS 安装器使用同版 `INSTALLER-SHA256SUMS`），不得沿用旧校验值。已安装版本不会自动升级，升级时先看官方仓库当前说明；普通排盘优先使用已经注册且兼容的工具。
 
-**运行环境的两个门槛。** preview.15 要求 Node `>=22.13`，并在 MCP 启动时要求 IANA 时区数据恰为 `2026e`。执行 `node -v`、`node -p process.versions.icu`、`node -p process.versions.tz` 诊断，不能仅因 Node 22 就判定不兼容。`deepdivination verify` 校验包及依赖的完整性，不代表运行时能启动。已验收官方 Node 24.24.0（ICU 78.3、时区数据 2026e）；确有必要且环境允许时，从 https://nodejs.org/dist/v24.24.0/ 取得与系统和架构匹配的归档及 `SHASUMS256.txt`，校验归档 SHA-256 和解压后版本，只在私有任务目录使用该绝对路径，不强制全局安装、不提权、不改信任策略。使用同一已验证的 Node 启动真实游客 MCP，经 stdio 执行 `initialize`、`tools/list` 并以 `tools/call` 完成合成游客排盘（例如 `time_zone: "+00:00"`），才确认可以使用。若无法访问 GitHub、npm、Node 官方来源或执行子进程，指出实际缺口；获准时可用原始官方归档及匹配校验文件的授权文件传输。不绕过限制，不编造命盘。
+**运行环境的两个门槛。** preview.16 要求 Node `>=22.13`，并在 MCP 启动时要求 IANA 时区数据恰为 `2026e`。执行 `node -v`、`node -p process.versions.icu`、`node -p process.versions.tz` 诊断，不能仅因 Node 22 就判定不兼容。`deepdivination verify` 校验包及依赖的完整性，不代表运行时能启动。已验收官方 Node 24.24.0（ICU 78.3、时区数据 2026e）；确有必要且环境允许时，从 https://nodejs.org/dist/v24.24.0/ 取得与系统和架构匹配的归档及 `SHASUMS256.txt`，校验归档 SHA-256 和解压后版本，只在私有任务目录使用该绝对路径，不强制全局安装、不提权、不改信任策略。使用同一已验证的 Node 启动真实游客 MCP，经 stdio 执行 `initialize`、`tools/list` 并以 `tools/call` 完成合成游客排盘（例如 `time_zone: "+00:00"`），才确认可以使用。若无法访问 GitHub、npm、Node 官方来源或执行子进程，指出实际缺口；获准时可用原始官方归档及匹配校验文件的授权文件传输。不绕过限制，不编造命盘。
 
-**preview.15：** 优先使用独立官网账号连接器 `https://www.deepdivination.com/account/mcp`，在兼容客户端实际发现正式站入口且本人明确授权后使用。计算仍在本机或获准使用的 AI 云电脑完成，官网账号连接器不代算。原传统 Native 账号授权与离线游客排盘独立保留。
+**preview.16：** 优先使用独立官网账号连接器 `https://www.deepdivination.com/account/mcp`，在兼容客户端实际发现正式站入口且本人明确授权后使用。计算仍在本机或获准使用的 AI 云电脑完成，官网账号连接器不代算。原传统 Native 账号授权与离线游客排盘独立保留。
 
-**官网账号服务与本地包独立。** preview.15 对应的正式账号服务已经上线；本地运行包仍为预发布，后续能力以真实发现的工具及授权为准。只使用官方账号连接器，不因本地升级推定服务也已升级。
+**官网账号服务与本地包独立。** 两者独立发布，以实际发现的工具和授权范围为准，不因本地升级推定服务已升级。账号连接默认使用正式官网服务。
+
+## 单次排盘设置
+
+preview.16 支持根级可选参数 `calculation_settings`，与出生资料、档案选择器或分析条件并列。以当前运行环境的 `tools/list` 和具体操作为准；已有安装若未声明此参数，需升级后使用。以下只添加本次所需设置：
+
+| 示例 | 与原排盘参数一并传入 |
+| --- | --- |
+| 西占普拉西德宫制 | `{"calculation_settings":{"western":{"houseSystem":"placidus"}}}` |
+| 印占拉曼岁差 | `{"calculation_settings":{"vedic":{"ayanamsa":"raman"}}}` |
+| 八字民用时 | `{"calculation_settings":{"traditional":{"useTrueSolarTime":false}}}` |
+| 人类图回推设计时间 | `{"calculation_settings":{"human_design":{"designTime":{"mode":"custom_days","days":97.125}}}}` |
+
+未指定字段使用本地官方默认值，网站工具可沿用当前网站偏好；本次覆盖不修改账号、档案或首页设置。冲突的旧新参数、未知字段或不适用设置会被拒绝。
+要复算，请保留原工具、档案和其他参数，将结果中的 `result.calculation_settings ?? result.settings_used` 作为计算设置传回（仅适用于返回相应分组的版本）。专业分析的 `prepare` 只校验配置，不计算、不保存；执行时携带所返回配置中的设置。后续分页使用原结果引用，不重传设置，也不重新计算。
+八字和适用的奇门条件可调整真太阳时与早晚子时；紫微仅支持真太阳时。印占推进设置只用于实际推进盘；五重力量设置只用于适用的劳氏年度返照或五力数值条件，普通月返月亮星座不需要这两项。人类图回推支持小数及毫秒精度，但出生和设计时点必须落在公历 UTC 0002–3997 年；西占行运拒绝非法公历日期，不静默顺延。分析参数不确定时可用已授权的 `get_analysis_capabilities` 查询 `field:"calculation_settings"`。
 
 ## 批量逐人评分
 
@@ -78,7 +93,7 @@ DeepDivination 是中占、印占与西占的术数研究工具。本仓库只�
 
 > 帮我查询 DeepDivination 官方 GitHub Releases 最新适用发行，验证 macOS 安装器和同版校验文件，在我批准后一次安装计算引擎、完整 Skill 和插件；指定版本不可取得时请先说明。
 
-也可以从[预发布发行页](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.15)下载 `install-deepdivination-macos.command` 和 `INSTALLER-SHA256SUMS`，在存放这两个文件的目录以普通用户运行一次：
+也可以从[预发布发行页](https://github.com/Elanor1333/deepdivination-mcp/releases/tag/v0.1.0-preview.16)下载 `install-deepdivination-macos.command` 和 `INSTALLER-SHA256SUMS`，在存放这两个文件的目录以普通用户运行一次：
 
 ```sh
 shasum -a 256 -c INSTALLER-SHA256SUMS && /bin/sh ./install-deepdivination-macos.command
@@ -88,7 +103,7 @@ shasum -a 256 -c INSTALLER-SHA256SUMS && /bin/sh ./install-deepdivination-macos.
 
 长期安装后，后续会话可按需要重新加载宿主工具。如果当前会话无法重新加载，AI 仍应按 Skill 的任务级临时运行方式完成当前游客排盘。不要重复注册另一个同名 MCP 或复制另一份 Skill。仅手填出生资料的排盘无需连接账号。
 
-已在 Apple Silicon Mac 的 Codex CLI 0.175.0 与 ChatGPT 桌面内置本地引擎 0.180.0-alpha.5.1 验证。Intel 运行环境的官方归档已校验，但未在 Intel 真机测试，ChatGPT 桌面插件完整 UI 也尚未独立验收。无法执行程序的纯聊天环境不能运行 stdio MCP；但如果 AI 自己具备获准使用的云电脑，本机不可用时可以在云电脑运行同一 MCP 程序并以游客方式计算，不会转移 Mac 账号凭据。本机计算包并非正式插件商店上架或远程计算地址，官网账号连接器另行提供。
+安装器面向支持的 Mac Codex 宿主。应实际核对当前架构、运行环境和注册后的 stdio 工具调用，才能确认安装成功。无法执行子进程的纯聊天环境不能运行本地 MCP；获准使用的 AI 云电脑可以运行同一程序，无需转移 Mac 账号凭据。本机计算包不是应用商店插件或远程计算地址。
 
 ## 优先通过官网连接账号
 
@@ -101,7 +116,7 @@ shasum -a 256 -c INSTALLER-SHA256SUMS && /bin/sh ./install-deepdivination-macos.
 
 3. 云档案查询、管理等由官网账号连接器负责。需要专业分析时，本地 `prepare_local_analysis` 针对明确的原分析参数生成短时签名公开挑战；传给已授权官网连接器的 `authorize_local_analysis`，收到真实批准的请求 ID 和 nonce 后，在同一原分析工具附加 `local_authorization` 执行，分页则继续使用同一请求 ID 和结果引用。计算在本地完成，**不需要再走传统本机账号登录**。不得复制或传递 OAuth 令牌、浏览器 Cookie 或私钥。
 
-官网账号持续授权至本人撤销，仍实时受账号、同步、范围和权益限制。每次本地分析的临时私钥只存在于发起任务的进程，旧任务不能跨进程或虚拟机复用。官网已有授权不代表任何 AI 宿主必然能在虚拟机重建后保留注册、账号连接或任务状态；不得自动换站、切账号或改模式。若连接或证明失败，先说明实际阻碍，不能自动另走旧登录或建议购买。
+官网账号持续授权至本人撤销，仍实时受账号、同步、范围和权益限制。访问令牌可以在长期授权期间过期；已登录的官网连接器收到 401/invalid_token 时，应由同一个客户端的 OAuth 凭据管理器先完成刷新，再重试读取。客户端无法刷新或确已无可用凭据时，说明具体阻碍，经本人同意才重新授权。不传递令牌，不重复结果不明的写入。每次分析的临时私钥只存在于发起任务的进程，旧任务不能跨进程或虚拟机复用；宿主须实际支持注册及凭据持久化。不得自动换站、切账号或改模式。
 
 ### 可选传统 Native 账户连接或恢复
 
@@ -117,7 +132,7 @@ macOS 钥匙串或 Linux Secret Service 可以安全持久化凭据；个人隔�
 
 ## 可以使用的工具
 
-Preview.15 游客模式提供 **19 个专业计算工具**，覆盖印占、西占、八字、紫微、奇门、人类图与六爻。显式云模式提供 **24 项本地工具**（19 项离线计算、四大需证明的分析与独立 `prepare_local_analysis`）。默认传统模式初始发现 **27 个工具**（19 个游客计算、7 个账号业务、1 个 `connect_account`）；独立授权后最多 **32 个**。独立官网账号连接器在兼容服务并独立取得模块读取授权时另有最多 **10 项账号工具**（无该授权则最多9项）：查询、新建、编辑、回收站、归档、预设、官方知识、分析能力、本地分析授权及注册模块，不执行排盘或分析。目录可见不表示已授权或已购买；显式 `DD_NATIVE_GUEST=1` 完全离线，只提供 19 个计算工具。已安装的旧版本不会自动更新；以宿主实际发现的工具为准。
+Preview.16 游客模式提供 **19 个专业计算工具**，覆盖印占、西占、八字、紫微、奇门、人类图与六爻。显式云模式提供 **24 项本地工具**（19 项离线计算、四大需证明的分析与独立 `prepare_local_analysis`）。默认传统模式初始发现 **27 个工具**（19 个游客计算、7 个账号业务、1 个 `connect_account`）；独立授权后最多 **32 个**。独立官网账号连接器在兼容服务并独立取得模块读取授权时另有最多 **10 项账号工具**（无该授权则最多9项）：查询、新建、编辑、回收站、归档、预设、官方知识、分析能力、本地分析授权及注册模块，不执行排盘或分析。目录可见不表示已授权或已购买；显式 `DD_NATIVE_GUEST=1` 完全离线，只提供 19 个计算工具。已安装的旧版本不会自动更新；以宿主实际发现的工具为准。
 
 **普通排盘（含行运、返照及推进）和游客六爻不需要购买。** 本机 MCP 的本命分析、单档分析、事件分析、星象检索（以及传统 Native 的分析能力查询和预设读取）均须有效全功能权益（与不限档案保存数量资格一致），网站智能体或分析限时免费不等于本机专业分析权限；全功能权益已包含单档分析，无需另购。全功能权益包含四大分析、档案额度扩展及智能体使用权限，不含模型调用额度，以[官网功能及定价介绍](https://www.deepdivination.com/features/#pricing)为准。仅在实际返回 `payment_required` 或 `profile_limit_reached` 时，才使用回执给出的官方定价链接；登录、授权、核验或同步失败并非购买要求。免费账号可保存十份不同身份的档案，临时排盘不受此限制。
 
@@ -187,7 +202,7 @@ Preview.15 游客模式提供 **19 个专业计算工具**，覆盖印占、西�
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-npm install --prefix ./runtime --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.15.tgz
+npm install --prefix ./runtime --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.16.tgz
 DD_NATIVE_GUEST=1 ./runtime/node_modules/.bin/deepdivination verify
 ```
 
@@ -195,7 +210,7 @@ DD_NATIVE_GUEST=1 ./runtime/node_modules/.bin/deepdivination verify
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-npm install -g --ignore-scripts --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.15.tgz
+npm install -g --ignore-scripts --registry=https://registry.npmjs.org ./deepdivination-native-mcp-0.1.0-preview.16.tgz
 deepdivination verify
 ```
 
@@ -212,4 +227,4 @@ codex mcp get deepdivination
 
 [SKILL.md](https://github.com/Elanor1333/deepdivination-mcp/blob/main/skills/deepdivination/SKILL.md) 包含工具名称、参数示例及账号恢复与授权规则。Skill 本身不执行排盘，以宿主实际发现的工具及参数为准。
 
-游客排盘在执行程序的电脑（用户本机或获准使用的 AI 云电脑）完成，不由 DeepDivination 网站代算；账号授权、云档案、权益确认与档案管理需联网，云端 AI 可能处理聊天输入与工具结果。须提供 IANA 时区或明确 UTC 偏移。不附带未获再分发许可的恒星/Paran 资料、现代易经释义及奇门格局表；奇门机械排盘仍可用，依赖缺失资料的分析不会执行。结果用于象征性研究和自我观察，不是科学预测或高风险决策依据。
+游客排盘在执行程序的电脑（本机或获准使用的 AI 云电脑）完成，不由 DeepDivination 网站代算；账号授权、云档案、权益确认与档案管理需联网，云端 AI 可能处理聊天输入与工具结果。须提供 IANA 时区或明确 UTC 偏移。以实际声明的工具为准。`reference_data_unavailable`、不支持的操作和未完整观测均不代表未命中；保留已返回的真实数据，不自行重建缺失参考表或绕过权限。奇门机械排盘仍可用。结果用于象征性研究和自我观察，不是科学预测或高风险决策依据。
